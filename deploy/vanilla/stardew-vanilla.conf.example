@@ -1,0 +1,24 @@
+# systemd EnvironmentFile. Replace 127.0.0.1 with your trusted players' IPv4 list.
+# No usernames, certificates or credentials belong here.
+ALLOW_IPS=127.0.0.1
+# Choose ONE of the following profiles.
+# A. Run the farm on this server. It needs a local, readable copy of your game.
+GAME_DIR="/srv/stardew/game"
+FARM_NAME=Acorn
+# FARM_TYPE=Standard
+CABINS=2
+EMPTY_MODE=pause
+IDLE_SECONDS=300
+# To import a COPY, remove FARM_NAME and set IMPORT_DIR to a folder, main file or ZIP.
+# IMPORT_DIR="/srv/stardew/import/Acorn_123456789"
+# IMPORT_SLOT=Acorn_123456789
+# IMPORT_DAY=previous
+# REBUILD_INFO=true
+# MIN_CABINS=2
+# RELOCATE_DEBRIS=true
+# On a trusted private route, let the original owner join an imported 1.6.15 farm.
+# PLAYABLE_OWNER=true
+# B. Relay only, over an existing private route. Remove all lines from profile A.
+# RELAY_UPSTREAM=10.20.0.2:24644
+# C. Relay only, through local frps. Remove all lines from profile A.
+# RELAY_UPSTREAM=127.0.0.1:24644

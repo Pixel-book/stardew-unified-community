@@ -1,0 +1,102 @@
+name: Community builds
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      bridge_asset:
+        description: 'Release asset ID for the separately built open-source launch bridge'
+        required: true
+        type: string
+      bridge_sha256:
+        description: 'Expected SHA-256 for that ZIP'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: builds-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  mac:
+    name: Mac · ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check the native WKWebView and renderer controls
+        if: github.event_name != 'workflow_dispatch'
+        run: bash scripts/build-mac.sh --check
+      - name: Obtain only the verified launch bridge
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          ASSET: ${{ inputs.bridge_asset }}
+          DIGEST: ${{ inputs.bridge_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ASSET" =~ ^[0-9]+$ && "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          gh api "/repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" -H 'Accept: application/octet-stream' > bridge.zip
+          echo "$DIGEST  bridge.zip" | shasum -a 256 --check
+          mkdir "$RUNNER_TEMP/bridge"
+          for f in Unified.LaunchBridge.dll manifest.json; do unzip -p bridge.zip "$f" > "$RUNNER_TEMP/bridge/$f"; test -s "$RUNNER_TEMP/bridge/$f"; done
+      - name: Bundle, ad-hoc sign, run and recheck the ZIP
+        if: github.event_name == 'workflow_dispatch'
+        run: bash scripts/build-mac.sh --bridge "$RUNNER_TEMP/bridge"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: community-${{ matrix.runner }}
+          path: artifacts/*.zip
+          retention-days: 2
+          if-no-files-found: error
+          compression-level: 0
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - run: cd src/vanilla-edge && go test -race ./... && go vet ./...
+      - run: cd src/vanilla-panel && go test -race ./... && go vet ./...
+      - run: node --check src/vanilla-panel/web/app.js
+      - name: Build and exercise the LZ4 adapter against the system library
+        run: |
+          if ! test -r /usr/include/lz4.h; then sudo apt-get update -qq && sudo apt-get install -y liblz4-dev; fi
+          cc -shared -fPIC -O2 -Wall -Wextra -Werror -o liblwjgl_lz4.so src/Unified.Client.Mobile/Native/lwjgl_lz4_bridge.c -llz4
+          python3 scripts/check-lz4.py ./liblwjgl_lz4.so
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request'
+        with:
+          name: linux-lz4
+          path: liblwjgl_lz4.so
+          retention-days: 2
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test tests/Unified.Mods.Tests -c Release
+      - run: dotnet test tests/Unified.Launcher.Tests -c Release
+      - run: dotnet publish src/Unified.Desktop -r win-x64 --self-contained true -c Release -o artifacts/desktop

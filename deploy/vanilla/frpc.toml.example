@@ -1,0 +1,14 @@
+# On the farm machine. Replace serverAddr with the FRP server address.
+serverAddr = "127.0.0.1"
+serverPort = 7000
+auth.method = "token"
+auth.tokenSource.type = "file"
+auth.tokenSource.file.path = "/etc/frp/stardew.token"
+transport.tls.enable = true
+
+[[proxies]]
+name = "stardew-vanilla"
+type = "udp"
+localIP = "127.0.0.1"
+localPort = 24642
+remotePort = 24644

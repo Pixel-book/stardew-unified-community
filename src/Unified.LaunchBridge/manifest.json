@@ -1,0 +1,9 @@
+{
+  "Name": "Unified Launch Bridge",
+  "Author": "Stardew Unified",
+  "Version": "0.5.0",
+  "Description": "Open a selected farm or LAN room once the game is ready.",
+  "UniqueID": "Unified.LaunchBridge",
+  "EntryDll": "Unified.LaunchBridge.dll",
+  "MinimumApiVersion": "4.0.0"
+}

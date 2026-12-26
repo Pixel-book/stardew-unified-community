@@ -1,0 +1,12 @@
+**
+!start.sh
+!vanilla-edge
+!LICENSE.Go.txt
+!host/
+host/**
+!host/0Harmony.dll
+!host/LICENSE.Harmony.txt
+!host/Unified.VanillaHost.deps.json
+!host/Unified.VanillaHost.dll
+!host/Unified.VanillaHost.runtimeconfig.json
+!host/liblwjgl_lz4.so

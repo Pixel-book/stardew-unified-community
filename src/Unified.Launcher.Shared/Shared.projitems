@@ -1,0 +1,14 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../version.json" LogicalName="Launcher.version.json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../catalog/mods.zh.json" WithCulture="false" LogicalName="Launcher.mods.zh.json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)vendor/FusionPixel.woff2;$(MSBuildThisFileDirectory)vendor/FusionPixel.LICENSE.txt;$(MSBuildThisFileDirectory)pixel-art.js">
+      <LogicalName>Launcher.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Link="Launcher/%(Filename)%(Extension)" />
+    <Compile Condition="'$(UnifiedLauncherUseModsReference)' != 'true'" Include="$(MSBuildThisFileDirectory)../Unified.Mods/*.cs" Link="Launcher/Mods/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)app.css;$(MSBuildThisFileDirectory)valley.css;$(MSBuildThisFileDirectory)landscape.js;$(MSBuildThisFileDirectory)labels.js;$(MSBuildThisFileDirectory)app.js;$(MSBuildThisFileDirectory)app.render.js;$(MSBuildThisFileDirectory)vendor/vue.runtime.global.prod.js">
+      <LogicalName>Launcher.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

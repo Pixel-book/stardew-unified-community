@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="200" viewBox="0 0 512 100" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #sails { transform-origin:413px 31px; animation:turn 42s linear infinite }
+      #clouds { animation:drift 33s steps(14) infinite alternate }
+      @keyframes turn { to { transform:rotate(360deg) } }
+      @keyframes drift { to { transform:translateX(14px) } }
+    }
+    #summer:target ~ defs #sky stop:first-child{stop-color:#238fdb}
+    #summer:target ~ [fill="#abd83e"]{fill:#8ccc47}
+    #summer:target ~ [fill="#d9e751"]{fill:#c5ea69}
+    #summer:target ~ defs [fill="#79af38"]{fill:#459e41}
+    #summer:target ~ defs [fill="#bdd94a"]{fill:#8cd944}
+    #fall:target ~ defs #sky stop:first-child{stop-color:#72afe2}
+    #fall:target ~ defs #sky stop:nth-child(2){stop-color:#ffe4ac}
+    #fall:target ~ [fill="#abd83e"]{fill:#efaf4a}
+    #fall:target ~ [fill="#d9e751"]{fill:#ffd572}
+    #fall:target ~ [fill="#89b82d"]{fill:#d58a34}
+    #fall:target ~ [fill="#7ba833"]{fill:#bc7937}
+    #fall:target ~ [fill="#538832"]{fill:#985439}
+    #fall:target ~ [fill="#609f9c"]{fill:#b38270}
+    #fall:target ~ defs [fill="#89b935"]{fill:#ca7b39}
+    #fall:target ~ defs [fill="#e1ed62"]{fill:#ffdf77}
+    #fall:target ~ defs [fill="#235553"]{fill:#853e32}
+    #fall:target ~ defs [fill="#378553"]{fill:#c15630}
+    #fall:target ~ defs [fill="#79af38"]{fill:#f4862b}
+    #fall:target ~ defs [fill="#bdd94a"]{fill:#ffd050}
+    #fall:target ~ defs [fill="#408678"]{fill:#a95e47}
+    #fall:target ~ defs [fill="#62a670"]{fill:#d68440}
+    #winter:target ~ defs #sky stop:first-child{stop-color:#819dd6}
+    #winter:target ~ defs #sky stop:nth-child(2){stop-color:#c8e5ff}
+    #winter:target ~ [fill="#abd83e"]{fill:#e5f5ff}
+    #winter:target ~ [fill="#d9e751"]{fill:#fff}
+    #winter:target ~ [fill="#89b82d"]{fill:#bfe3fe}
+    #winter:target ~ [fill="#7ba833"]{fill:#a3cff1}
+    #winter:target ~ [fill="#538832"]{fill:#7eafda}
+    #winter:target ~ [fill="#609f9c"]{fill:#86aed5}
+    #winter:target ~ defs [fill="#89b935"]{fill:#a8cffb}
+    #winter:target ~ defs [fill="#e1ed62"]{fill:#fff}
+    #winter:target ~ defs [fill="#235553"]{fill:#3f6082}
+    #winter:target ~ defs [fill="#378553"]{fill:#81aada}
+    #winter:target ~ defs [fill="#79af38"]{fill:#ccedff}
+    #winter:target ~ defs [fill="#bdd94a"]{fill:#fff}
+    #winter:target ~ defs [fill="#408678"]{fill:#577da4}
+    #winter:target ~ defs [fill="#62a670"]{fill:#cbecff}
+  </style>
+  <g id="spring"/><g id="summer"/><g id="fall"/><g id="winter"/>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#58b8ef"/><stop offset=".6" stop-color="#9be0ff"/><stop offset="1" stop-color="#fff9d5"/>
+    </linearGradient>
+    <g id="cloud">
+      <path fill="#d9f2fc" d="M0 21h6v-4h4v-3h11V8h5V4h6V1h15v2h5v4h4v6h7v-2h8v3h5v5h10v2h6v3H0z"/>
+      <path fill="#fffcdf" d="M3 21h4v-5h4v-3h10V7h5V3h6V0h15v2h5v4h3v8h7v-4h9v3h4v5h11v3H68v-2H53v-2H42v2H23v2z"/>
+      <path fill="#fff" d="M12 14h10V8h5V4h6V1h13v2H36v3h-6v5h-5v5H12zM64 11h6v2h-6z"/>
+    </g>
+    <g id="tree">
+      <path fill="#6e4937" d="M-2 0v-14h4V0z"/><path fill="#c47a44" d="M-1 0v-8h1v8z"/>
+      <path fill="#235553" d="M-6-5v-2h-4v-4h-2v-9h3v-5h4v-4h9v2h4v4h2v6h2v7h-2v3H6v2z"/>
+      <path fill="#378553" d="M-7-8v-3h-4v-9h2v-5h4v-4h9v2h4v5h2v6H7v5H3v3z"/>
+      <path fill="#79af38" d="M-11-15v-6h2v-4h4v-4h9v2h3v6H4v4H0v-2h-3v4h-4v-2h-2v2zM5-14h4v-2H5zM-4-9h4v-3h-4z"/>
+      <path fill="#bdd94a" d="M-9-21v-4h4v-4h8v2H0v2h-4v3h-3v2zM1-21h3v-2H1zM-7-16h3v-2h-3z"/>
+    </g>
+    <pattern id="pines" width="28" height="20" patternUnits="userSpaceOnUse" y="44">
+      <path fill="#408678" d="M0 20V9h2V6h2V3h2v3h2v4h2v4h2v-3h2V8h2V4h2V1h2v3h2v4h2v4h2v-2h2v10z"/>
+      <path fill="#62a670" d="M0 17v-5h3V9h2v4h2v4h5v-3h2v-3h2V8h2V5h2v7h-2v3h-2v2z"/>
+    </pattern>
+    <pattern id="grass" width="37" height="15" patternUnits="userSpaceOnUse">
+      <path fill="#89b935" d="M2 5h4v1H2zM7 4h1v1H7zM24 11h5v1h-5zM17 8h2v1h-2z"/>
+      <path fill="#e1ed62" d="M14 2h4v1h-4zM28 8h2v1h-2zM4 11h2v1H4z"/>
+    </pattern>
+    <pattern id="fence" width="13" height="11" patternUnits="userSpaceOnUse">
+      <path fill="#7c4733" d="M0 3h13v3H0zM0 7h13v2H0zM2 1h4v10H2z"/>
+      <path fill="#e69b50" d="M0 3h13v2H0zM0 7h13v1H0zM2 0h3v10H2z"/>
+      <path fill="#ffe398" d="M2 0h3v2H2zM2 2h1v7H2zM6 3h7v1H6z"/>
+    </pattern>
+    <pattern id="crop" width="11" height="10" patternUnits="userSpaceOnUse">
+      <path fill="#ad5b35" d="M0 3h11v7H0z"/><path fill="#dc8043" d="M0 4h11v2H0z"/>
+      <path fill="#346234" d="M1 3h2V1h4v2h3v3H8v2H3V6H1z"/>
+      <path fill="#77ae26" d="M1 2h3V0h3v3h2v2H6v1H3V4H1z"/>
+      <path fill="#c8df48" d="M3 1h3v2H3zM7 3h2v1H7z"/>
+    </pattern>
+    <g id="window">
+      <path fill="#683636" d="M0 0h9v11H0z"/><path fill="#fff2b5" d="M1 1h7v8H1z"/>
+      <path fill="#36738d" d="M2 2h5v6H2z"/><path fill="#99def1" d="M2 3h4v5H2z"/>
+      <path fill="#704236" d="M4 2h1v6H4zM2 4h5v1H2z"/>
+      <path fill="#fbbd68" d="M-1 9h11v1H-1z"/>
+    </g>
+    <g id="blade">
+      <path fill="#663937" d="M-1 1v-26h7v18H1v8z"/>
+      <path fill="#fff2ba" d="M1-24h4v16H1z"/>
+      <path fill="#c88b51" d="M1-20h4v1H1zM1-16h4v1H1zM1-12h4v1H1z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h512v63H0z"/>
+  <g id="clouds">
+    <use href="#cloud" x="-59" y="8"/><use href="#cloud" transform="translate(140 10) scale(.62)"/>
+    <use href="#cloud" x="212" y="7"/><use href="#cloud" transform="translate(310 14) scale(.5)"/>
+    <use href="#cloud" x="427" y="2"/>
+    <path fill="#fff8dc" d="M42 29h19v2H42zM133 26h15v1h-15zM198 33h27v2h-27zM384 14h10v1h-10zM452 29h33v2h-33z"/>
+  </g>
+  <path fill="#87bdcd" d="M0 54h42v-3h27v3h69v-3h24v-3h14v-3h19v4h25v-4h7v-4h6v-3h7v-4h9v4h5v3h10v4h14v-6h8v-5h7v-4h5v-4h8v4h6v5h6v4h7v4h15v3h40v-3h46v-5h9v-4h8v-3h8v4h8v6h21v-5h8v-5h10v4h6v4h8v27H0z"/>
+  <path fill="#679dbb" d="M303 26h3v4h6v5h6v4h7v4h15v3h9v9h-39v-7h-4v-4h-6v-4h6v-5h-3zM245 34h4v4h5v3h10v4h8v6h-22v-8h-5zM494 31h4v4h6v4h8v12h-15v-6h-6v-5h5z"/>
+  <path fill="#e6f8fa" d="M286 35h7v-5h5v-4h8v4h6v5h-8v-3h-4v3h-4v3h-10zM232 39h8v-5h9v4h5v3h-9v-2h-4v3h-9z"/>
+  <path fill="#609f9c" d="M0 56h78v3h98v-5h28v-4h20v3h22v-4h19v-3h17v3h6v4h21v-5h12v-5h12v-4h15v5h9v4h29v-3h32v3h19v-5h31v4h44v21H0z"/>
+  <path fill="url(#pines)" d="M0 56h44v4h110v-4h45v-4h55v-3h67v-5h191v20H0z"/>
+  <path fill="#abd83e" d="M0 60h208v-2h66v3h30v-3h104v-3h104v45H0z"/>
+  <path fill="#d9e751" d="M0 61h227v2h31v2h-37v3h-75v2H0zM313 62h199v5H313z"/>
+  <path fill="#89b82d" d="M0 71h95v-2h31v3h88v3h33v2H0zM0 83h59v2h74v2h35v3H0z"/>
+  <path fill="url(#grass)" d="M0 60h512v40H0z"/>
+  <path fill="#538832" d="M251 60h30v2h14v5h-22v2h-12v3h28v2h19v4h9v6h-11v4h-23v4h-14v6h-6v2H149v-5h27v-4h39v-4h30v-4h18v-3h-23v-3h-14v-6h11v-4h17v-4h-3z"/>
+  <path fill="#4fbbe5" d="M252 60h25v2h16v4h-22v2h-14v5h30v2h19v4h9v4h-11v4h-23v4h-14v6h-6v3H151v-4h27v-4h39v-4h30v-4h18v-5h-23v-3h-14v-4h11v-4h17v-5h-4z"/>
+  <path fill="#388ed5" d="M252 60h25v2h-25zM257 72h29v3h20v4h9v4h-30v-2h9v-3h-25v-2h-12zM151 96h27v-4h39v-4h30v-4h18v-3h10v5h-20v4h-20v3h-34v4h-27v3h-23z"/>
+  <path fill="#c3f7f1" d="M257 64h12v1h-12zM247 70h8v1h-8zM230 73h11v1h-11zM265 79h8v1h-8zM278 87h12v1h-12zM249 93h12v2h-12zM190 98h28v1h-28zM225 94h9v1h-9zM298 81h9v1h-9z"/>
+  <path fill="#f7cc6a" d="M353 71h11v4h13v4h9v5h5v8h14v4h20v4h-39v-3h-8v-5h-3v-9h-11v-4h-11z"/>
+  <path fill="#d69947" d="M365 76h5v1h-5zM378 86h2v1h-2zM381 94h5v1h-5zM398 97h2v1h-2z"/>
+  <path fill="#7ba833" d="M299 66h123v-4h90v7H409v4h-16v2h-28v-3h-66z"/>
+  <use href="#tree" transform="translate(313 67) scale(.78)"/>
+  <use href="#tree" x="331" y="69"/>
+  <use href="#tree" x="443" y="65"/>
+  <use href="#tree" transform="translate(461 65) scale(1.25)"/>
+  <use href="#tree" x="483" y="64"/>
+  <g>
+    <path fill="#754036" d="M402 66v-9h1V45h1V29h4v-5h3v-4h4v4h4v5h3v16h1v12h1v9z"/>
+    <path fill="#ffe4a2" d="M404 65v-9h1V44h1V33h14v11h1v12h1v9z"/>
+    <path fill="#de9f63" d="M417 33h3v11h1v12h1v9h-5zM406 34h11v3h-11z"/>
+    <path fill="#993c34" d="M402 34v-3h3v-4h3v-3h3v-3h4v3h3v3h3v4h3v3z"/>
+    <path fill="#ec6739" d="M405 31v-3h4v-3h3v-2h2v5h-3v3z"/>
+    <path fill="#744034" d="M409 65v-9h2v-2h4v2h2v9zM400 48h26v3h-26zM400 43h26v1h-26zM400 44h2v4h-2zM424 44h2v4h-2zM412 44h2v4h-2z"/>
+    <g id="sails">
+      <g transform="translate(413 31) rotate(30)">
+        <use href="#blade"/><use href="#blade" transform="rotate(90)"/>
+        <use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+      </g>
+    </g>
+    <path fill="#692f31" d="M410 28h6v6h-6z"/><path fill="#ffcf64" d="M411 29h3v3h-3z"/>
+  </g>
+  <path fill="url(#fence)" d="M290 55h43v11h-43zM419 55h93v11h-93z"/>
+  <g>
+    <path fill="#643538" d="M333 72V47h7v-9h8v-8h32v-8h8v13h4v8h5v29z"/>
+    <path fill="#b96336" d="M369 49h26v21h-26z"/>
+    <path fill="#eb9149" d="M370 53h25v2h-25zM370 57h25v2h-25zM370 61h25v2h-25zM370 65h25v2h-25zM381 24h5v8h-5z"/>
+    <path fill="#ffe098" d="M335 69V48h4v-5h5v-5h5v-5h5v5h5v5h5v5h4v21z"/>
+    <path fill="#e7a052" d="M335 53h33v1h-33zM335 57h33v1h-33zM335 61h33v1h-33zM335 65h33v1h-33z"/>
+    <path fill="#713232" d="M329 51v-5h4v-4h4v-4h4v-4h4v-4h4v-4h6v2h34v4h3v4h3v5h3v5h3v5h-35v-4h-4v-4h-4v-4h-4v-4h-4v4h-4v4h-4v4h-4v4z"/>
+    <path fill="#bc3c2e" d="M331 49v-2h4v-4h4v-4h4v-4h4v-4h4v-3h3v2h34v3h3v5h3v4h3v5h2v2h-31v-4h-4v-4h-4v-4h-4v-4h-8v4h-4v4h-4v4h-4v4z"/>
+    <path fill="#ec5931" d="M355 30h33v3h-30zM360 34h30v3h-30zM364 38h29v3h-29zM368 42h28v3h-28zM372 46h25v2h-25z"/>
+    <path fill="#ff9b4b" d="M332 47h3v-4h4v-4h4v-4h4v-4h4v-3h3v3h-2v2h-4v4h-4v4h-4v4h-4v4h-4zM355 30h32v1h-32zM365 35h6v1h-6zM379 39h5v1h-5zM389 43h4v1h-4z"/>
+    <path fill="#833e29" d="M335 51h2v18h-2zM366 51h2v18h-2zM346 70V55h2v-2h7v2h2v15zM348 42h8v8h-8z"/>
+    <path fill="#ba6837" d="M348 69V56h7v13z"/><path fill="#ffcf68" d="M353 62h2v2h-2zM350 44h4v4h-4zM345 70h13v2h-13z"/>
+    <use href="#window" transform="translate(338 55) scale(.8)"/><use href="#window" transform="translate(358 55) scale(.8)"/>
+    <use href="#window" x="372" y="54"/><use href="#window" x="384" y="54"/>
+  </g>
+  <path fill="#704331" d="M406 72h65v22h-65z"/>
+  <path fill="url(#crop)" d="M407 70h63v22h-63z"/>
+  <path fill="url(#fence)" d="M394 88h93v11h-93zM279 88h87v11h-87zM314 77h36v11h-36z"/>
+  <use href="#tree" transform="translate(494 89) scale(1.63)"/>
+  <use href="#tree" transform="translate(513 98) scale(1.4)"/>
+  <use href="#tree" transform="translate(275 100) scale(.7)"/>
+  <use href="#tree" transform="translate(297 106) scale(.8)"/>
+  <path fill="#37713c" d="M475 100V88h5v-5h5v-3h11v5h9v3h7v12zM312 100v-5h6v-3h7v3h5v5z"/>
+  <path fill="#7fb731" d="M475 96v-8h5v-5h5v-3h10v4h-4v4h-6v4h-6v4zM497 92v-5h8v2h4v4h-6v-2zM313 97v-2h5v-3h7v3h-4v2z"/>
+  <path fill="#ff8751" d="M482 86h3v3h-3zM487 82h3v3h-3zM500 89h3v3h-3zM319 93h3v3h-3zM328 86h3v3h-3zM334 84h3v3h-3z"/>
+  <path fill="#fffac6" d="M482 86h2v1h-2zM487 82h2v1h-2zM500 89h2v1h-2zM319 93h2v1h-2zM328 86h2v1h-2zM334 84h2v1h-2zM318 74h3v2h-3zM323 72h2v2h-2zM408 69h2v2h-2zM401 72h3v2h-3z"/>
+</svg>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <UnifiedLauncherUseModsReference>true</UnifiedLauncherUseModsReference>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <ProjectReference Include="../../src/Unified.Mods/Unified.Mods.csproj" />
+    <Compile Include="../../src/Unified.Launcher.Windows/StardropImport.cs" Link="StardropImport.cs" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <Import Project="../../src/Unified.Launcher.Shared/Shared.projitems" />
+  <PropertyGroup Condition="'$(UnifiedRadiance)' != ''">
+    <DefineConstants>$(DefineConstants);TEST_RADIANCE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LauncherGamePath)' != ''">
+    <DefineConstants>$(DefineConstants);LOCAL_LIDGREN</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LauncherGamePath)' != ''">
+    <Reference Include="Lidgren.Network" HintPath="$(LauncherGamePath)/Lidgren.Network.dll" Private="true" />
+  </ItemGroup>
+</Project>

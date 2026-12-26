@@ -1,0 +1,9 @@
+[Unit]
+Description=Stardew Unified vanilla UDP entry
+
+[Socket]
+ListenDatagram=0.0.0.0:24642
+Service=stardew-vanilla.service
+
+[Install]
+WantedBy=sockets.target

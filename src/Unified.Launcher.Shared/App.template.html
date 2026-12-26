@@ -1,0 +1,474 @@
+<div class="scene" :class="{still:motionOff,departing:busy,touchHome:phoneUI}" :data-theme="prefs.theme">
+  <canvas ref="landscape" class="landscape" aria-hidden="true"></canvas>
+  <header :inert="!!page||busy">
+    <button class="wood identity profile" aria-label="本机玩家" @click="open('players')"><glyph name="farmer"/><b>{{player.name}}</b><glyph name="down"/></button>
+    <div class="actions">
+      <button class="wood square journal-entry" aria-label="农民成就" title="农民成就" @click="open('journals')"><glyph name="trophy"/></button>
+      <button class="wood square" aria-label="更换主题" title="更换主题" @click="open('themes')"><glyph name="sun"/></button>
+      <button class="wood square" :class="{'update-ready':update?.state==='ready'}" aria-label="启动设置" title="启动设置" @click="open('options')"><glyph name="gear"/></button>
+    </div>
+  </header>
+  <main :inert="!!page||busy">
+    <canvas ref="wordmark" class="brand" role="img" aria-label="Stardew Unified" width="208" height="72"></canvas>
+    <div class="menu">
+    <div class="start" v-if="kind==='lan'||kind==='save'">
+      <button class="wood current" @click="open(kind==='lan'?'rooms':'farms')" :title="displayTarget">
+        <glyph :name="kind==='lan'?'lan':'farm'"/>
+        <span class="selection"><small>{{ kind==='save'?'我的农场':kind==='lan'?'联机农场':'新农场' }}<template v-if="targetFarmer"> · {{targetFarmer}}</template></small><strong>{{ displayTarget }}</strong></span>
+        <glyph name="down"/>
+      </button>
+      <button class="go" @click="start" :disabled="busy" :aria-label="kind==='save'?'继续游戏':'加入房间'"><glyph name="play"/><span class="action-label">{{ kind==='save'?'继续游戏':'加入房间' }}</span></button>
+    </div>
+    <div class="shortcuts">
+      <button class="wood" aria-label="新建农场" @click="createFarmInGame"><glyph name="sprout"/><span class="action-label">新建农场</span></button>
+      <button class="wood" aria-label="我的存档" title="我的存档" @click="open('farms')"><glyph name="farm"/><span class="action-label">{{t(headings.farms,true)}}</span></button>
+      <button class="wood" aria-label="联机大厅" title="联机大厅" @click="open('rooms')"><glyph name="lan"/><span class="action-label">联机大厅</span></button>
+    </div>
+    </div>
+  </main>
+  <footer><span>Stardew Valley 1.6.15</span><span>Unified {{ clientVersion }} · {{ platformLabel }}</span></footer>
+  <div v-if="page" class="shade" @click.self="close">
+    <section class="panel dialog" :class="{modpanel:page==='mods'}" :data-page="page" role="dialog" tabindex="-1" :inert="busy" aria-modal="true" :aria-label="headings[page]">
+      <div class="bar"><h2><glyph :name="pageIcon"/>{{ headings[page] }}</h2>
+        <button class="square close" aria-label="关闭" @click="close" :disabled="busy"><glyph name="close"/></button>
+      </div>
+      <div class="body" ref="sheet">
+        <template v-if="page==='players'">
+          <div class="between"><b>本机玩家</b><small>{{prefs.players.length}} / 16</small></div>
+          <button class="row" v-for="p in prefs.players" :key="p.id" @click="preference('player',p.id)">
+            <glyph name="farmer"/><span>{{p.name}}</span><glyph v-if="p.id===prefs.player" name="check"/>
+          </button>
+          <form class="inline" @submit.prevent="preference('new-player',playerName)">
+            <input v-model.trim="playerName" maxlength="24" placeholder="玩家昵称" aria-label="玩家昵称"/>
+            <button type="button" class="link" :disabled="!playerName" @click="preference('rename-player',playerName)">改名</button>
+            <button class="go" :disabled="!playerName">添加玩家</button>
+          </form>
+          <h3>常用农民</h3>
+          <div class="row" v-for="[host,person] in boundFarmers" :key="host">
+            <glyph name="farm"/><span>{{person.name}} · {{person.farm}}<small>{{host}}</small></span>
+            <button class="link" @click="preference('forget','',host)">解除绑定</button>
+          </div>
+          <p class="note">联机后记住你用过的农民。下次进同一个房间，优先显示该农民。仅保存在本机。</p>
+        </template>
+        <template v-if="page==='themes'">
+          <div class="theme-grid">
+            <button v-for="[key,name] in themes" :key="key" class="theme-card" :class="key" :aria-pressed="prefs.theme===key" @click="preference('theme',key)">
+              <tile-art :theme="key"/><strong>{{t(name)}}</strong><glyph v-if="prefs.theme===key" name="check"/>
+            </button>
+          </div>
+          <label class="setting"><span>动态背景</span><input type="checkbox" v-model="motion" @change="saveMotion"/></label>
+        </template>
+        <template v-if="page==='newfarm'">
+          <div class="between"><b>选择农场地图</b><small>{{farmChoices.length}}</small></div>
+          <div class="farm-grid">
+            <button class="farm-card" :class="{extension:f.pack}" v-for="(f,i) in farmChoices" :key="f.key" :aria-pressed="selectedFarmMap===f.key" @click="chooseMap(f)">
+              <tile-art :farm="f.pack?'Custom':f.type"/>
+              <span><strong>{{f.pack?f.name:t(f.name)}}</strong><small>{{f.pack?f.detail:t(f.detail)}}</small></span>
+              <glyph name="check" v-if="selectedFarmMap===f.key"/>
+            </button>
+          </div>
+          <p class="note" v-if="!layout">之前选择的地图已不可用，请重新选择。</p>
+          <p class="note" v-else-if="layout.type==='Custom'">动态地图需要在创建角色时确认。已为你选好地图包。</p>
+          <p class="note" v-else-if="layout?.pack">地图包和前置会自动启用。</p>
+        </template>
+        <template v-if="page==='invite'">
+          <div class="target"><glyph name="lan"/><b>{{target}}</b></div>
+          <p class="note">来自房主的签名整合包</p>
+          <p class="note">{{url}}</p><h3>公钥指纹</h3><p class="note">{{pin}}</p>
+          <p class="note warning">请与房主核对指纹。包内的代码模组将随游戏运行。</p>
+        </template>
+        <template v-if="page==='farms'">
+          <div class="between"><b>本机存档 · {{ model.saves.length }}</b><button class="link" @click="reload"><glyph name="refresh"/>刷新</button></div>
+          <button class="row new-row" @click="createFarmInGame" :disabled="busy">
+            <glyph name="sprout"/><span><strong>新建农场</strong><small>选择地图，搭配模组</small></span><glyph name="next"/>
+          </button>
+          <div v-for="farm in model.saves" :key="farm.id" class="shelf">
+            <button class="row" @click="playFarm(farm.id)" :disabled="busy">
+              <glyph name="farm"/><span><strong>{{ farmName(farm.id) }}</strong><small>{{ date(farm.modified) }} · {{ profileCount('save:'+farm.id) }}</small></span>
+              <b>进入</b><glyph name="play"/>
+            </button>
+            <button class="link" @click="configureFarm(farm.id)" :disabled="busy" :aria-label="'设置 '+farmName(farm.id)"><glyph name="gear"/>模组设置</button>
+          </div>
+          <p v-if="!model.saves.length" class="note">还没有存档。从一片土地开始吧。</p>
+          <p v-else class="note">点击农场直接使用它上次保存的配置进入；想换模组时单独打开「模组设置」。</p>
+        </template>
+        <template v-if="page==='hosting'">
+          <section class="host-form">
+            <template v-if="!hosted">
+              <form v-if="!panelCheck" @submit.prevent="panelAction('probe')" class="host-form">
+                <label for="hostAddress">服务器地址与面板端口</label>
+                <input id="hostAddress" v-model.trim="panelHost" placeholder="farm.home.arpa:8462" maxlength="267" autocapitalize="off" spellcheck="false" :disabled="panelBusy">
+                <small>使用 HTTPS 连接。只填写主机名时使用 8462 端口。</small>
+                <button class="go" :disabled="panelBusy||!panelHost">检查服务器</button>
+              </form>
+              <form v-else class="host-form" @submit.prevent="panelAction('login')">
+                <div class="between"><strong>{{panelHost}}</strong><button class="link" type="button" @click="panelPass='';panelCheck=null" :disabled="panelBusy">换服务器</button></div>
+                <small v-if="!panelCheck.known">首次连接，请与管理员核对证书 SHA-256 指纹。</small>
+                <code v-if="!panelCheck.known">{{panelCheck.pin}}</code><small v-else>已核对绑定证书</small>
+                <input autocomplete="username" autocapitalize="off" spellcheck="false" v-model.trim="panelUser" placeholder="面板账号" maxlength="32">
+                <input autocomplete="current-password" type="password" v-model="panelPass" placeholder="密码" maxlength="256">
+                <button class="go" :disabled="panelBusy||!panelUser||!panelPass">{{t(panelCheck.known?'登录':'确认指纹并登录')}}</button>
+              </form>
+            </template>
+            <template v-else>
+              <div class="between"><strong>{{hosted.user.name}} · {{panelHost}}</strong>
+                <button class="link" :disabled="panelBusy" @click="panelAction('logout')">退出登录</button>
+              </div>
+              <form v-if="hostCreate" class="host-form" @submit.prevent="panelAction('create')">
+                <input v-model.trim="hostName" placeholder="农场名，限 12 个汉字或字母数字" maxlength="12">
+                <label class="setting">农场地图<select v-model="hostLayout"><option v-for="(layout,i) in hosted.layouts" :value="layout" :key="layout">{{t(['标准','河边','森林','山顶','荒野','四角','海滩','草原'][i]||layout)}}</option></select></label>
+                <label class="setting">玩家小屋<select v-model.number="hostCabins"><option v-for="n in 7" :key="n" :value="n">{{n}}</option></select></label>
+                <small>首次加入时生成，空服暂停。新农场独立保存。</small>
+                <button class="go" :disabled="panelBusy||!hostName">创建并开服</button>
+              </form>
+              <template v-else>
+                <div class="between"><button v-if="hosted.user.role==='owner'" class="go" @click="hostCreate=true" :disabled="panelBusy">新建服务器农场</button>
+                  <button class="link" @click="panelAction('status')" :disabled="panelBusy"><glyph name="refresh"/>刷新</button>
+                </div>
+                <small v-if="!hosted.farms.length">面板里还没有农场。</small>
+                <div class="row" v-for="f in hosted.farms" :key="f.id">
+                  <glyph name="farm"/><span><strong>{{f.label}}</strong>
+                  <small>{{t(f.pack?'签名模组 · 自动同步':'原版规则')}} · {{f.port}}</small></span>
+                  <button v-if="f.running" class="go" :disabled="panelBusy||hosted.user.role==='viewer'" @click="enterHosted(f)">进入</button>
+                  <button v-else-if="['owner','manager'].includes(hosted.user.role)" class="link" :disabled="panelBusy" @click="panelAction('start',f.id)">开服</button>
+                  <small v-else>已停服</small>
+                </div>
+              </template>
+            </template>
+            <p v-if="panelBusy" role="status">正在连接面板…</p>
+          </section>
+        </template>
+        <template v-if="page==='rooms'">
+          <button class="row" @click="open('hosting')">
+            <glyph name="lock"/><span><strong>私人托管</strong><small>{{panelHost||t('绑定面板，登录后加入或创建农场')}}</small></span><glyph name="next"/>
+          </button>
+          <button v-if="model.room" class="row" @click="pick('lan',model.room.host)">
+            <glyph name="sprout"/><span><strong>{{ model.room.name }}</strong><small>加入时自动同步必需模组</small><small v-if="model.bindings?.[model.room.host]">{{model.bindings[model.room.host].name}}</small></span><glyph name="next"/>
+          </button>
+          <div class="between"><b>同一局域网</b><button class="link" @click="discover" :disabled="looking"><glyph name="refresh"/>{{ looking?'查找中…':'重新查找' }}</button></div>
+          <p v-if="!rooms.length" class="note">{{ looking?'正在查找已开放的农场…':'没有发现开放的农场。确认连接相同的网络，或在下面输入地址。' }}</p>
+          <button class="row" v-for="host in rooms" :key="host" @click="pick('lan',host)">
+            <glyph name="lan"/><span><strong>{{ host }}</strong><small>原版局域网 · UDP 24642</small></span><glyph name="next"/>
+          </button>
+          <label for="roomInput">房间地址或 Unified 邀请</label>
+          <form class="inline" @submit.prevent="enterRoom"><input id="roomInput" autocomplete="off" autocapitalize="off" spellcheck="false" v-model.trim="address" placeholder="IP、域名、地址:端口或邀请" maxlength="3072"><button class="go" :disabled="!address">选用</button></form>
+          <button v-if="model.dedicated===true" class="row" @click="send('dedicated')"><glyph name="import"/><span>导入专用服连接文件<small>Unified Modded · 本机或本地隧道</small></span><glyph name="next"/></button>
+          <template v-if="recent.length"><label>最近选择</label>
+            <button class="row" v-for="host in recent" :key="host" @click="pick('lan',host)"><glyph name="clock"/><span>{{host}}<small v-if="model.bindings?.[host]">{{model.bindings[host].name}} · {{model.bindings[host].farm}}</small></span><glyph name="next"/></button>
+          </template>
+          <p class="note">原版房间在游戏里选择角色。带整合包的邀请只需首次核对指纹，下次选择同一地址会自动检查更新。</p>
+        </template>
+        <template v-if="page==='dedicated' && connection">
+          <div class="target"><glyph name="lan"/><b>本机端口 {{ connection.port }}</b></div>
+          <p class="note">必需模组来自 {{ connection.origin }}。将使用独立配置，保留其他农场的选择。</p>
+          <h3>公钥指纹</h3><p class="note">{{ connection.pin }}</p>
+          <h3>固定清单摘要</h3><p class="note">{{ connection.hash }}</p>
+          <p class="note warning">请与房主核对指纹。包内的代码模组将随游戏运行。</p>
+        </template>
+        <template v-if="page==='mods'">
+          <div class="target"><glyph name="pin"/><b>{{ displayTarget }}</b><small v-if="kind==='create'">新档专用</small></div>
+          <nav class="tabs modtabs" aria-label="模组管理">
+            <button :class="{active:tab==='local'}" @click="selectTab('local')">本地模组</button>
+            <button :class="{active:tab==='find'}" @click="selectTab('find')">找模组</button>
+            <button v-if="phoneUI" :class="{active:tab==='keys'}" @click="selectTab('keys')">快捷键</button>
+            <button :class="{active:tab==='remote'}" @click="selectTab('remote')">签名整合包</button>
+          </nav>
+          <div class="modquery" v-if="tab==='local'||tab==='find'">
+            <input type="search" v-model="query" @input="resetSearch" maxlength="80" placeholder="中文、英文、模组号或 ID" aria-label="查找模组" @keyup.enter="tab==='find'&&showUnverified&&search()">
+            <button v-if="tab==='local'" class="link zip" @click="selectTab('find')"><glyph name="import"/>导入</button>
+            <button v-else-if="showUnverified" class="go" @click="search" :disabled="!query.trim()||searching">搜 Nexus</button>
+            <button v-else class="link" @click="loadCatalog(true)" :disabled="catalogBusy"><glyph name="refresh"/>刷新目录</button>
+          </div>
+          <template v-if="tab==='local'">
+            <div class="between"><b>已选 {{ chosen.length }} 项</b><button class="link" @click="reload"><glyph name="refresh"/>刷新</button></div>
+            <button class="row" v-if="mapSettings" @click="checkLocal(mapSettings)"><glyph name="gear"/><span><strong>开启村民地图设置</strong><small>加选 GMCM，进入地图后用 Tab 调整小地图。</small></span><b>加选</b></button>
+            <template v-for="m in localMatches" :key="m.id||m.name">
+            <label class="row">
+              <glyph name="box"/><span><strong>{{catalogName(m)}}</strong><small>{{describeMod(m)}}</small></span>
+              <small class="required" v-if="m.id&&lockedMods.has(m.id.toLowerCase())"><glyph name="lock"/>必需，自动包含</small>
+              <input type="checkbox" v-else-if="m.id" :value="m.id" v-model="chosen">
+            </label>
+            <button v-if="m.translatable&&m.chineseLocale==='missing'" class="link" @click="translation=m;translationText='';preview=null">{{locales[m.id]?'更换汉化':'导入汉化'}} · {{m.version}}</button>
+            <button class="link" v-if="locales[m.id]" @click="delete locales[m.id];translation=null;preview=null">恢复原文</button>
+            <section class="translation" v-if="translation?.id===m.id&&m.id">
+              <b>{{m.name}} · {{m.version}}</b>
+              <p class="note">请粘贴与当前版本匹配的 zh.json。机翻也先对照原文预览，确认后只在启动副本中生效。</p>
+              <textarea rows="4" aria-label="简中译文 JSON" :disabled="busy" v-model="translationText" @input="preview=null" spellcheck="false"></textarea>
+              <button class="link" @click="checkTranslation()" :disabled="busy||!translationText.trim()">校验并预览</button>
+              <button class="link" @click="translation=null;preview=null">取消</button>
+              <template v-if="preview">
+                <p>共 {{preview.count}} 项，预览前 {{preview.lines.length}} 项</p>
+                <p class="note" v-for="line in preview.lines" :key="line.key">{{line.source}}<br><b>{{line.zh}}</b></p>
+                <button class="go" :disabled="busy" @click="checkTranslation(true)">确认使用译文</button>
+              </template>
+            </section>
+            </template>
+            <p class="note" v-if="!model.mods.length">还没有额外模组。在「找模组」里搜索或导入 ZIP。</p>
+            <button class="link" v-if="query&&!localMatches.length" @click="selectTab('find')">本机没有匹配项，去找模组</button>
+
+            <p class="note">只影响当前选择。会自动启用库中已有的必需前置，缺少时会在启动前告诉你。</p>
+            <div v-if="desktop" class="line">
+              <button class="link" @click="send('folder')"><glyph name="folder"/>打开模组目录</button>
+              <button class="link" @click="send('stardrop')"><glyph name="import"/>导入 Stardrop 配置</button>
+            </div>
+            <p class="note warning" v-if="missing.length">找不到这些已选模组：{{ missing.join('、') }} <button class="link" @click="clearMissing">移除缺项</button></p>
+          </template>
+          <template v-else-if="tab==='find'">
+            <p v-if="catalogBusy" class="note" aria-live="polite">正在核对模组目录…</p>
+            <p v-else-if="catalog?.offline" class="note">当前使用本地目录。联网后可刷新。</p>
+            <div v-if="catalogPacks.length" class="catalog-packs">
+              <article class="shelf" v-for="p in catalogPacks" :key="p.id">
+                <div class="catalog-heading"><glyph name="sprout"/><strong>{{prefs.language==='zh'?p.titleZh:p.name}}</strong><small>v{{p.version}}</small></div>
+                <p>{{prefs.language==='zh'?p.summaryZh:p.description}}</p>
+                <details class="note"><summary>{{p.author}} · {{t('原文与前置')}}</summary>
+                  <p lang="en"><b>{{p.name}}</b> · {{p.description}}</p>
+                  <small v-for="d in p.requires" :key="d.id">{{dependencyTitle(d)}}</small>
+                </details>
+                <button class="go" :aria-label="t('下载并选用')+' · '+(prefs.language==='zh'?p.titleZh:p.name)" :data-catalog-install="p.id" :disabled="busy||catalogBusy||!!url" @click="installCatalog(p)"><glyph name="import"/><span>下载并选用</span></button>
+              </article>
+            </div>
+            <p v-if="catalogPacks.length" class="note">只为当前农场勾选，保存后生效。所需前置会自动加入。</p>
+            <div class="shelf">
+              <div class="between"><b>免登录</b>
+                <label class="filepick"><glyph name="folder"/>导入 ZIP<input type="file" aria-label="导入 ZIP" accept=".zip,application/zip" @change="importMods('zip',$event.target.files?.[0]);$event.target.value=''"></label>
+              </div>
+              <p class="note" v-if="!canImportCode">iOS 可导入纯内容包。含 DLL 的模组需随应用构建。</p>
+              <label v-else class="trust"><input type="checkbox" v-model="trustCode">我信任文件来源，本次允许导入代码模组</label>
+              <button class="row" v-for="m in localMatches.filter(v=>v.id)" :key="m.id" @click="checkLocal(m)"><glyph name="box"/><span><strong>{{catalogName(m)}}</strong><small>{{describeMod(m)}}</small></span><b>{{chosen.includes(m.id)?'已选':'选用'}}</b></button>
+            </div>
+            <details v-if="catalog" class="notes-index shelf" :open="!!query&&!!indexResults.length" :key="query?'matched':'all'">
+              <summary>{{t('中文资料库')}} · {{indexResults.length}} / {{catalog.items.length}}</summary>
+              <p class="note">资料可免登录搜索。只提供已核准版本的下载。</p>
+              <div v-for="m in indexResults.slice(0,catalogLimit)" :key="m.nexusId" class="source-entry">
+                <b>{{m.titleZh}}</b> · #{{m.nexusId}}
+                <small lang="en">{{m.name}} {{m.sourceVersion||''}}</small>
+                <p>{{m.summaryZh}}</p>
+                <details><summary>{{t('来源与编号')}}</summary><small>{{m.source}}</small><small v-if="m.uniqueId">{{m.uniqueId}}</small></details>
+              </div>
+              <button class="link" v-if="catalogLimit<indexResults.length" @click="catalogLimit+=12">显示更多</button>
+            </details>
+            <label class="trust"><input type="checkbox" v-model="showUnverified" @change="resetSearch">查阅未核验的 Nexus 资料（仅浏览）</label>
+            <p class="note" v-if="!query">试试「村民位置」「二次元立绘」或 239。点击搜 Nexus 后才会发送搜索词。</p>
+            <p v-if="searching" class="note">正在查询 Nexus…</p>
+            <details v-if="showUnverified" class="note">
+              <summary>Nexus 账号权限（可选）</summary>
+              <p>请从 Nexus 官网的 API Access 页面生成个人密钥。这里只验证一次，不保存密钥，也不代开会员。</p>
+              <form @submit.prevent="validateNexus" autocomplete="off">
+                <input type="password" name="nexusKey" aria-label="Nexus 个人 API 密钥" autocomplete="off" maxlength="2048">
+                <button class="link" type="submit" :disabled="busy">验证权限</button>
+              </form>
+            </details>
+            <template v-if="showUnverified&&matches">
+              <div class="between"><b>Nexus · {{onlineTerm}}</b><small>{{matches.length}} / {{total}}</small></div>
+              <p v-if="!matches.length" class="note">没有匹配的文件。试试英文原名或编号。</p>
+              <p v-else class="note">可免登录查阅，但当前来源不能证明对应文件适配本机版本。</p>
+              <div v-for="m in matches" :key="m.number" class="remoteMod">
+                <button class="row" @click="files(m)" :disabled="searching">
+                  <span><strong>{{m.name}}</strong><small>#{{m.number}} · {{m.version}} · {{m.author}}</small></span>
+                  <b>详情 / 文件</b><glyph name="next"/>
+                </button>
+                <div v-if="fileList?.mod.number===m.number" class="shelf remoteFiles">
+                  <p class="note">来源：Nexus Mods · #{{m.number}} · {{m.author || '未知作者'}} · {{m.version || '未知版本'}}</p>
+                  <p class="note">{{m.summary || '来源暂未提供简介。'}}</p>
+                  <p class="note">简体中文：{{libraryMatch(m.number)?.chineseLocale==='present' ? '本机版本含有效 i18n/zh.json，完整度未核验。' : libraryMatch(m.number)?.chineseLocale==='missing' ? '本机版本未找到 i18n/zh.json；仍可能使用其他汉化方式。' : '未核验。搜索结果无法确认下载文件是否含汉化。'}}</p>
+                  <button class="link" v-if="libraryMatch(m.number)" @click="checkLocal(libraryMatch(m.number))">使用本机版本 {{libraryMatch(m.number).version}}</button>
+                  <p v-if="!fileList.list.length" class="note">当前没有公开的主文件或可选文件。</p>
+                  <p v-for="f in fileList.list" :key="f.id" class="fileline">
+                    <span>{{ f.name }} <small>{{ f.version }} · {{ f.kb }} KB</small></span>
+                    <small>远程文件未核验，不能在这里直接下载或启用</small>
+                  </p>
+                </div>
+              </div>
+            </template>
+          </template>
+          <template v-else-if="tab==='keys'">
+            <div class="between"><b>{{keysOverride===null?'跟随已启用模组':'自定义'}} · {{activeKeys.length}} / 8</b>
+              <button class="link" @click="keysOverride=null">恢复自动</button></div>
+            <div class="binds">
+              <button class="keycap" v-for="(key,i) in activeKeys" :key="key" @click="removeKey(i)" :aria-label="'移除 '+showKey(key)">{{showKey(key)}} ×</button>
+              <p v-if="!activeKeys.length" class="note">未分配快捷键，游戏中会隐藏键盘按钮。</p>
+            </div>
+            <div class="keyeditor">
+              <select aria-label="组合键" v-model="modifier"><option value="">单键</option><option value="LeftControl+">Ctrl</option><option value="LeftShift+">Shift</option><option value="LeftAlt+">Alt</option></select>
+              <select aria-label="按键" v-model="pickedKey"><option v-for="k in availableKeys" :value="k" :key="k">{{k}}</option></select>
+              <button class="go" @click="addKey">添加</button>
+            </div>
+            <p class="note">仅对当前存档或房间生效。点时钟旁的键盘，再点或按住快捷键。背包和地图的键盘在左上角。请与模组原本的键位保持一致。</p>
+            <p class="note">启用「查询一切」会自动带上 F1。点 F1 后再点要查询的目标。点已有键帽移除，全部移除后隐藏入口。</p>
+          </template>
+          <template v-else-if="preset">
+            <h3>{{ preset.name }}</h3>
+            <p class="note">启动前会核对房间的模组清单和签名。</p>
+            <p class="note">下载和入场请使用同一网络。如果切换了 Wi-Fi 或蜂窝网络，请返回启动器重新加入。</p>
+          </template>
+          <template v-else>
+            <p class="note">适用于房主分享的 Unified 附加模组包。无需登录。请向房主核对公钥指纹，只使用可信来源。</p>
+            <p class="note" v-if="serverMods.length">上次校验的必需模组 · {{ serverMods.join('、') }}</p>
+            <label>资源地址<input type="url" v-model.trim="url" placeholder="https://example.org/mods/" autocapitalize="off" spellcheck="false"></label>
+            <label>公钥指纹 · SHA-256<input v-model.trim="pin" placeholder="64 位十六进制" maxlength="64" autocapitalize="off" spellcheck="false"></label>
+            <label>固定清单摘要（可选）<input v-model.trim="requiredHash" placeholder="留空则跟随签名更新" maxlength="64" autocapitalize="off" spellcheck="false"></label>
+            <button class="link" v-if="url||pin||requiredHash" @click="url=pin=requiredHash=''">解除绑定</button>
+            <p v-if="model.platform==='ios'" class="note">iOS 的代码模组随应用提供，联机时只下载签名数据包。</p>
+          </template>
+        </template>
+        <template v-if="page==='journals'">
+          <div class="between"><b>农民手册</b><button class="link" @click="loadJournal" :disabled="loadingJournal"><glyph name="refresh"/>刷新</button></div>
+          <p class="note" v-if="loadingJournal">正在读取农民记录…</p>
+          <p class="note" v-else-if="!journal">这里还没有农民。进入农场后，游戏会在本机留下成就记录。</p>
+          <template v-if="journal">
+            <select class="farmer-select" aria-label="选择农民" v-model.number="journalIndex">
+              <option v-for="(r,i) in journals" :key="i" :value="i">{{ r.farm }} · {{ r.name }} · {{ r.mode==='dedicated'?'专用服':r.mode==='lan'?'联机':'本机' }} · {{ r.farmer.slice(-5) }}</option>
+            </select>
+            <div class="journal-head"><glyph name="trophy"/><span><strong>{{ journal.name }} · {{ journal.farm }}</strong><small>农民 ID {{ journal.farmer }}</small></span><b>已获得 {{ journal.badges.length }}</b></div>
+            <p v-if="!journal.badges.length" class="note">还没有解锁成就。第一次收获也值得纪念！</p>
+            <div class="badges">
+              <div class="row" v-for="b in journal.badges" :key="b.id"><glyph name="trophy"/><span><strong>{{ b.name }}</strong><small>{{ b.description }}</small></span></div>
+            </div>
+          </template>
+          <p v-if="journalSkipped" class="note">{{journalSkipped}} 份记录无法读取，已保留原文件。</p>
+          <p class="note">按农场和农民分别记录。只展示游戏中的成就，不会解锁 Steam 成就。</p>
+        </template>
+        <template v-if="page==='lighting' && lightDraft">
+          <div class="target"><glyph name="sun"/><b>SDV-Radiance {{model.lighting.version}}</b><small>phuicmt · MIT</small></div>
+          <p class="note">仅在这台设备上生效。换农场或进服都会保留，朋友无需安装。</p>
+          <p class="note" role="alert" v-if="model.lighting.warning==='interrupted'">上次光影启动未完成，已恢复原版画面。可重新选择轻量模式。</p>
+          <p class="note" role="alert" v-else-if="model.lighting.warning==='conflict'">这份存档已有冲突的画面模组，本次未叠加光影。</p>
+          <p class="note" role="alert" v-else-if="model.lighting.warning">光影配置或资源异常，已保留原版画面。</p>
+          <div class="light-modes" role="group" aria-label="画面光影">
+            <button class="farm-card" v-for="[id,label,icon] in lightModes" :key="id" :data-light="id" :aria-pressed="lightDraft.mode===id" @click="lightDraft.mode=id">
+              <glyph :name="icon"/><span>{{t(label)}}</span>
+            </button>
+          </div>
+          <div v-if="lightDraft.mode==='custom'" class="light-dials">
+            <label v-for="[key,label] in lightDials" :key="key">
+              <span>{{t(label)}}</span><b>{{lightDraft[key]}}%</b>
+              <input type="range" min="0" max="100" step="5" v-model.number="lightDraft[key]" :aria-label="t(label)">
+            </label>
+            <label class="row"><span>自动曝光<small>画面忽明忽暗时请关闭</small></span><input type="checkbox" v-model="lightDraft.exposure"></label>
+          </div>
+          <p class="note" v-else-if="lightDraft.mode==='light'">保留水面、灯光和角色阴影。关闭雾和光束，适合手机。</p>
+          <p class="note" v-else-if="lightDraft.mode==='balanced'">启用倒影、动态阴影、雾和光束，保持像素清晰。</p>
+          <p class="note" v-else-if="lightDraft.mode==='quality'">使用完整分辨率和更细腻的阴影。发热或掉帧时请改选轻量。</p>
+          <p class="note" v-else>不加载光影，保留上次的自定义参数。</p>
+          <label class="row" v-if="lightDraft.mode!=='off'"><span>实验水面着色器<small>默认使用稳定倒影。遇到彩色水面或细线请关闭。</small></span><input type="checkbox" v-model="lightDraft.advancedWater"></label>
+          <p class="note" v-if="model.platform==='ios'">iOS 实验模式仅使用游戏绘制事件，部分效果受限。切换后需重启应用。</p>
+          <small v-if="desktop">游戏中按 F7 临时开关光影，按 F6 微调。本次微调只在当前游戏中生效。</small>
+          <small v-else>从快捷键栏按 F6 打开触屏调节，保存到本机。F7 临时开关光影。</small>
+        </template>
+        <template v-if="page==='updates' && update">
+          <div class="target" aria-live="polite"><glyph :name="canInstall?'check':'refresh'"/><b>{{updateLabel}}</b><small>{{platformLabel}} · {{clientVersion}}</small></div>
+          <div class="update-info" v-if="update.version">
+            <b>{{update.version}} · #{{update.build}}</b>
+            <p v-if="update.notes">{{update.notes}}</p>
+            <div v-if="update.state==='downloading'" class="update-track" role="progressbar" :aria-valuenow="Math.floor(update.bytes*100/update.size)" aria-valuemin="0" aria-valuemax="100">
+              <span :style="{width:(update.bytes*100/update.size)+'%'}"></span>
+            </div>
+            <small v-if="update.state==='downloading'">{{amount(update.bytes)}} / {{amount(update.size)}}</small>
+            <small v-else-if="update.size<update.fullSize">{{t('增量包')}} {{amount(update.size)}} · {{t('完整包')}} {{amount(update.fullSize)}}</small>
+            <small v-else>{{t('完整包')}} {{amount(update.fullSize)}}</small>
+          </div>
+          <p class="note" v-if="model.platform==='ios'">下载后导出未签名 IPA，签名时请保留应用标识。</p>
+          <p class="note" v-else>自动下载只保存签名校验通过的更新包。退出后解压到新目录，保留原版本，存档和模组配置独立存放。</p>
+          <label class="setting"><b>更新渠道</b><select :value="update.options.channel" :disabled="update.busy||updateSending" @change="manageUpdate('settings',{channel:$event.target.value})">
+            <option value="preview">预览版</option><option value="stable">稳定版</option>
+          </select></label>
+          <label class="row" v-for="[key,label,icon] in [['autoCheck','启动时检查更新','refresh'],['autoDownload','自动下载新版本','box'],['wifiOnly','仅使用 Wi-Fi 更新','clock']]" :key="key">
+            <glyph :name="icon"/><span>{{t(label)}}</span><input type="checkbox" :checked="update.options[key]" :disabled="update.busy||updateSending||(key==='autoDownload'&&!update.options.autoCheck)" @change="manageUpdate('settings',{[key]:$event.target.checked})">
+          </label>
+        </template>
+        <template v-if="page==='options'">
+          <div class="target"><glyph name="sprout"/><b>Stardew Unified · {{platformLabel}}</b></div>
+          <button class="row" v-if="update" data-open-updates @click="open('updates')"><glyph name="refresh"/><span>客户端更新<small>{{updateLabel}}</small></span><glyph name="next"/></button>
+          <label class="setting"><b>语言</b><select :value="prefs.language" aria-label="语言" @change="preference('language',$event.target.value)">
+            <option value="zh">简体中文</option><option value="en">English</option><option value="ja">日本語</option>
+          </select></label>
+          <button class="row" @click="open('themes')"><glyph name="sun"/><span>更换主题</span><glyph name="next"/></button>
+            <button class="row" v-if="model.lighting?.available" @click="openLighting" data-open-lighting>
+              <glyph name="sun"/><span>画面光影<small>{{t(lightLabel)}} · SDV-Radiance</small></span><glyph name="next"/>
+            </button>
+          <button class="row" @click="open('players')"><glyph name="farmer"/><span>本机玩家 · {{player.name}}</span><glyph name="next"/></button>
+          <template v-if="settingsReady">
+            <div class="between"><h3>声音</h3><button class="link" :disabled="savingOption" @click="changeOption(null,'')">全部跟随游戏</button></div>
+            <p class="note">只覆盖你改过的选项。进入农场时生效，选「跟随游戏」可停止覆盖。</p>
+            <div class="audio-grid">
+              <label class="setting" v-for="[key,text] in volumes" :key="key">
+                <span>{{text}}</span>
+                <select :aria-label="text" :disabled="savingOption" :value="gameOptions[key]??''" @change="changeOption(key,$event.target.value)">
+                  <option value="">跟随游戏</option><option v-for="n in 21" :key="n" :value="(n-1)*5">{{(n-1)*5}}%</option>
+                  <option v-if="gameOptions[key]%5" :value="gameOptions[key]">{{gameOptions[key]}}%</option>
+                </select>
+              </label>
+            </div>
+            <h3>操作与显示</h3>
+            <div class="audio-grid">
+              <label class="setting" v-for="[key,text] in switches" :key="key">
+                <span>{{text}}</span><select :aria-label="text" :disabled="savingOption" :value="gameOptions[key]??''" @change="changeOption(key,$event.target.value)">
+                  <option value="">跟随游戏</option><option value="1">开启</option><option value="0">关闭</option>
+                </select>
+              </label>
+            </div>
+          </template>
+          <template v-if="model.platform==='macos'">
+            <h3>Mac 显示</h3>
+            <label class="setting"><b>游戏分辨率</b>
+              <select v-model="renderer" @change="send('render:'+renderer)">
+                <option value="native">跟随游戏</option>
+                <option value="retina">优先 Retina</option>
+                <option value="compatible">兼容模式 · 标准分辨率</option>
+              </select>
+            </label>
+            <p class="note">下次启动生效。画面与点击位置不一致时，选择兼容模式。按住 Control 点击可用作右键。</p>
+          </template>
+          <h3>启动器</h3>
+          <button class="row" v-if="desktop" @click="send('locate')"><glyph name="folder"/><span>选择游戏安装位置<small>选择包含 StardewModdingAPI 的目录。Mac 也可以选择游戏 .app。</small></span><glyph name="next"/></button>
+          <label class="row"><glyph name="sun"/><span>背景动态效果</span><input type="checkbox" v-model="motion" @change="saveMotion"></label>
+          <button class="row" v-if="desktop" @click="send('saves')"><glyph name="folder"/><span>打开游戏存档目录<small>导入前先备份原件，再复制整个存档文件夹</small></span><glyph name="next"/></button>
+
+          <h3>关于启动</h3><p class="note">选择农场或房间后，启动器先核对资源和模组依赖。完成后才会打开游戏。需要单独安装 Stardew Valley 1.6.15 和 SMAPI 4.5.2。</p>
+          <small>内部测试版 {{ clientVersion }} · {{platformLabel}} · Stardew Valley 1.6.15</small>
+          <details class="license"><summary>Fusion Pixel · SIL OFL 1.1</summary><pre>{{fontLicense}}</pre></details>
+        </template>
+      </div>
+      <div class="shelf" v-if="page==='mods'&&riskPending" role="alert">
+        <strong>改变存档模组前，请先备份</strong>
+        <p class="note">新增：{{modChanges.added.join('、')||'无'}}。停用：{{modChanges.removed.join('、')||'无'}}。换模组可能导致物品、地图或任务丢失。</p>
+        <button class="wood" @click="riskPending=null">返回检查</button>
+        <button class="go" @click="confirmRisk">我了解风险，继续校验</button>
+      </div>
+      <div class="bottom create-bottom" v-if="page==='newfarm'">
+        <button class="wood" @click="open('mods')" :disabled="busy"><glyph name="box"/>模组 · {{chosen.length}}</button>
+        <button class="go" @click="run(true)" :disabled="busy||!layout"><glyph name="play"/>创建角色</button>
+      </div>
+      <div class="bottom" v-if="page==='invite'"><button class="wood" @click="cancelInvite">取消</button><button class="go" @click="run(true)">同步并加入</button></div>
+      <div class="bottom" v-if="page==='mods'"><button class="wood" @click="close">取消</button><button class="go" @click="remember" :disabled="busy"><glyph name="check"/>校验并保存</button></div>
+      <div class="bottom" v-if="page==='updates'&&update">
+        <template v-if="update.busy">
+          <button class="wood" v-if="update.state!=='installing'" :disabled="updateSending" @click="manageUpdate('pause')">暂停</button>
+          <span v-else role="status">{{updateLabel}}</span>
+        </template>
+        <template v-else>
+          <button class="wood" v-if="update.version&&!['skipped','exported'].includes(update.state)" :disabled="updateSending" @click="manageUpdate('skip')">跳过此版</button>
+          <button class="go" v-if="canInstall" :disabled="updateSending" @click="manageUpdate('install')">{{model.platform==='ios'?t('导出 IPA'):t('显示更新包')}}</button>
+          <button class="go" v-else-if="['available','paused','network','failed','wifi'].includes(update.state)" :disabled="updateSending" @click="manageUpdate('download')">{{update.bytes?t('继续下载'):t('下载更新')}}</button>
+          <button class="go" v-else :disabled="updateSending" @click="manageUpdate('check')"><glyph name="refresh"/>检查更新</button>
+        </template>
+      </div>
+      <div class="bottom" v-if="page==='lighting'">
+        <button class="wood" :disabled="savingLight" @click="saveLighting(true)">关闭光影</button>
+        <button class="go" :disabled="savingLight" @click="saveLighting()"><glyph name="check"/>保存设置</button>
+      </div>
+      <div class="bottom" v-if="page==='dedicated'"><button class="wood" @click="close">取消</button><button class="go" @click="connectDedicated" :disabled="busy"><glyph name="check"/>同步并加入</button></div>
+    </section>
+  </div>
+  <div class="shade wait" v-if="busy">
+    <section class="loading" role="status" aria-live="polite">
+      <glyph name="sprout"/>
+      <div class="journey">
+        <strong>{{ progress }}</strong>
+        <div class="track" aria-hidden="true"></div>
+        <small>{{ page==='dedicated' ? '多人农场' : displayTarget }}</small>
+      </div>
+    </section>
+  </div>
+  <div class="toast" role="alert" v-if="notice" @click="notice=''">{{ notice }}</div>
+</div>

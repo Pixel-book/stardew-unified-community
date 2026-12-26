@@ -1,0 +1,9 @@
+# Standalone FRP server on the relay machine. Set bindAddr to its home-facing IPv4.
+bindAddr = "127.0.0.1"
+bindPort = 7000
+proxyBindAddr = "127.0.0.1"
+allowPorts = [{ single = 24644 }]
+auth.method = "token"
+auth.tokenSource.type = "file"
+auth.tokenSource.file.path = "/etc/frp/stardew.token"
+transport.tls.force = true

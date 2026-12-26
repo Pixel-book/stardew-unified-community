@@ -1,0 +1,1731 @@
+[
+  {
+    "nexusId": 1915,
+    "uniqueId": "Pathoschild.ContentPatcher",
+    "name": "Content Patcher",
+    "titleZh": "内容修补器",
+    "summaryZh": "加载内容包，按条件替换地图、图片和游戏数据。",
+    "aliases": [
+      "内容修补器",
+      "Content Patcher"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1915",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 5098,
+    "uniqueId": "spacechase0.GenericModConfigMenu",
+    "name": "Generic Mod Config Menu",
+    "titleZh": "通用模组配置菜单",
+    "summaryZh": "为支持它的模组提供游戏内设置界面。",
+    "aliases": [
+      "通用模组配置菜单",
+      "Generic Mod Config Menu"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/5098",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1720,
+    "uniqueId": "spacechase0.JsonAssets",
+    "name": "Json Assets",
+    "titleZh": "JSON 资源框架",
+    "summaryZh": "让内容包用 JSON 定义物品、作物等资源。",
+    "aliases": [
+      "JSON 资源框架",
+      "Json Assets"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1720",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 541,
+    "uniqueId": "Pathoschild.LookupAnything",
+    "name": "Lookup Anything",
+    "titleZh": "查询一切",
+    "summaryZh": "悬停目标时查看物品用途、作物信息和村民资料。",
+    "aliases": [
+      "查询一切",
+      "Lookup Anything"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/541",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 239,
+    "uniqueId": "Bouhm.NPCMapLocations",
+    "name": "NPC Map Locations",
+    "titleZh": "村民地图位置",
+    "summaryZh": "在地图上显示村民所在位置，方便找人。",
+    "aliases": [
+      "村民地图位置",
+      "NPC Map Locations"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/239",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 3753,
+    "uniqueId": "FlashShifter.SVECode",
+    "name": "Stardew Valley Expanded",
+    "titleZh": "星露谷扩展",
+    "summaryZh": "加入新区域、村民和剧情，扩展原有探索内容。",
+    "aliases": [
+      "星露谷扩展",
+      "Stardew Valley Expanded"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3753",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "剧情扩展",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1063,
+    "uniqueId": "Pathoschild.Automate",
+    "name": "Automate",
+    "titleZh": "自动化",
+    "summaryZh": "用箱子连接机器，自动取料并收走成品。",
+    "aliases": [
+      "自动化",
+      "Automate"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1063",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 518,
+    "uniqueId": "Pathoschild.ChestsAnywhere",
+    "name": "Chests Anywhere",
+    "titleZh": "随身箱子",
+    "summaryZh": "从界面打开已放置的箱子，减少来回跑动。",
+    "aliases": [
+      "随身箱子",
+      "Chests Anywhere"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/518",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 4,
+    "uniqueId": "CJBok.CheatsMenu",
+    "name": "CJB Cheats Menu",
+    "titleZh": "快捷调整菜单",
+    "summaryZh": "通过菜单调整时间、体力等游戏参数。",
+    "aliases": [
+      "快捷调整菜单",
+      "CJB Cheats Menu"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/4",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "辅助工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 93,
+    "uniqueId": "CJBok.ItemSpawner",
+    "name": "CJB Item Spawner",
+    "titleZh": "物品生成器",
+    "summaryZh": "搜索物品并生成到背包，适合测试和布置。",
+    "aliases": [
+      "物品生成器",
+      "CJB Item Spawner"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/93",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "辅助工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 7098,
+    "uniqueId": "Annosz.UiInfoSuite2",
+    "name": "Ui Info Suite 2",
+    "titleZh": "界面信息套件",
+    "summaryZh": "在界面显示作物状态、幸运和其他日常提示。",
+    "aliases": [
+      "界面信息套件",
+      "UI Info Suite 2"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/7098",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only",
+    "sourceVersion": "2.3.7",
+    "versionSource": "https://github.com/Annosz/UiInfoSuite2/releases/tag/v2.3.7"
+  },
+  {
+    "nexusId": 963,
+    "uniqueId": "SkullCavernElevator",
+    "name": "Skull Cavern Elevator",
+    "titleZh": "骷髅矿洞电梯",
+    "summaryZh": "在骷髅洞穴设置可用的电梯层数。",
+    "aliases": [
+      "骷髅矿洞电梯",
+      "Skull Cavern Elevator"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/963",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "矿洞探索",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 859,
+    "uniqueId": "BetterRanching",
+    "name": "Better Ranching",
+    "titleZh": "畜牧提示",
+    "summaryZh": "显示动物是否已抚摸或需要收取产物。",
+    "aliases": [
+      "畜牧提示",
+      "Better Ranching"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/859",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 11115,
+    "uniqueId": "leclair.bettercrafting",
+    "name": "Better Crafting",
+    "titleZh": "增强制造",
+    "summaryZh": "提供可搜索的制造界面并整合附近材料。",
+    "aliases": [
+      "增强制造",
+      "Better Crafting"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/11115",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 2221,
+    "uniqueId": "hawkfalcon.BetterJunimos",
+    "name": "Better Junimos",
+    "titleZh": "更好的祝尼魔",
+    "summaryZh": "调整祝尼魔小屋的工作方式与收获范围。",
+    "aliases": [
+      "更好的祝尼魔",
+      "Better Junimos"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/2221",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1401,
+    "uniqueId": "Pathoschild.TractorMod",
+    "name": "Tractor Mod",
+    "titleZh": "拖拉机",
+    "summaryZh": "驾驶拖拉机耕地、播种和处理农场工作。",
+    "aliases": [
+      "拖拉机",
+      "Tractor Mod"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1401",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1845,
+    "uniqueId": "spacechase0.BiggerBackpack",
+    "name": "Bigger Backpack",
+    "titleZh": "扩容背包",
+    "summaryZh": "在商店购买额外背包格数。",
+    "aliases": [
+      "扩容背包",
+      "Bigger Backpack"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1845",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "物品管理",
+    "distribution": "official-only",
+    "sourceVersion": "3.0",
+    "versionSource": "https://github.com/spacechase0/BiggerBackpack/releases/tag/V3.0"
+  },
+  {
+    "nexusId": 6529,
+    "uniqueId": "Cherry.ExpandedPreconditionsUtility",
+    "name": "Expanded Preconditions Utility",
+    "titleZh": "扩展条件工具",
+    "summaryZh": "为其他模组提供事件和内容条件判断。",
+    "aliases": [
+      "扩展条件工具",
+      "Expanded Preconditions Utility"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/6529",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1348,
+    "uniqueId": "spacechase0.SpaceCore",
+    "name": "SpaceCore",
+    "titleZh": "太空核心",
+    "summaryZh": "为其他模组提供技能、物品和事件等扩展接口。",
+    "aliases": [
+      "太空核心",
+      "SpaceCore"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1348",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 3231,
+    "uniqueId": "Esca.FarmTypeManager",
+    "name": "Farm Type Manager",
+    "titleZh": "农场类型管理器",
+    "summaryZh": "让内容包在地图上配置刷新的资源和生物。",
+    "aliases": [
+      "农场类型管理器",
+      "Farm Type Manager"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3231",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only",
+    "sourceVersion": "1.26.1",
+    "versionSource": "https://github.com/Esca-MMC/FarmTypeManager/releases/tag/1.26.1"
+  },
+  {
+    "nexusId": 8626,
+    "uniqueId": "PeacefulEnd.CustomCompanions",
+    "name": "Custom Companions",
+    "titleZh": "自定义伙伴框架",
+    "summaryZh": "支持内容包添加跟随角色和小动物。",
+    "aliases": [
+      "自定义伙伴框架",
+      "Custom Companions"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/8626",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 9246,
+    "uniqueId": "PeacefulEnd.AlternativeTextures",
+    "name": "Alternative Textures",
+    "titleZh": "替代贴图",
+    "summaryZh": "为家具、建筑和工具选择不同外观。",
+    "aliases": [
+      "替代贴图",
+      "Alternative Textures"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/9246",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "外观定制",
+    "distribution": "official-only",
+    "sourceVersion": "8.1.1",
+    "versionSource": "https://github.com/Floogen/AlternativeTextures/releases/tag/v8.1.1"
+  },
+  {
+    "nexusId": 9969,
+    "uniqueId": "PeacefulEnd.FashionSense",
+    "name": "Fashion Sense",
+    "titleZh": "时尚感",
+    "summaryZh": "通过镜子和内容包搭配发型、服饰及配件。",
+    "aliases": [
+      "时尚感",
+      "Fashion Sense"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/9969",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "角色外观",
+    "distribution": "official-only",
+    "sourceVersion": "7.6.0",
+    "versionSource": "https://github.com/Floogen/FashionSense/releases/tag/v7.6.0"
+  },
+  {
+    "nexusId": 5005,
+    "uniqueId": "Cherry.ShopTileFramework",
+    "name": "Shop Tile Framework",
+    "titleZh": "商店地块框架",
+    "summaryZh": "供内容包在地图地块上定义商店行为。",
+    "aliases": [
+      "商店地块框架",
+      "Shop Tile Framework"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/5005",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 7089,
+    "uniqueId": "Esca.CustomNPCExclusions",
+    "name": "Custom NPC Exclusions",
+    "titleZh": "自定义村民排除规则",
+    "summaryZh": "为自定义村民相关模组提供排除配置。",
+    "aliases": [
+      "自定义村民排除规则",
+      "Custom NPC Exclusions"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/7089",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only",
+    "sourceVersion": "1.6.0",
+    "versionSource": "https://github.com/Esca-MMC/CustomNPCExclusions/releases/tag/1.6.0"
+  },
+  {
+    "nexusId": 4970,
+    "uniqueId": "Digus.ProducerFrameworkMod",
+    "name": "Producer Framework Mod",
+    "titleZh": "生产机器框架",
+    "summaryZh": "为内容包定义机器配方和产物提供支持。",
+    "aliases": [
+      "生产机器框架",
+      "Producer Framework Mod"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/4970",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 7286,
+    "uniqueId": "Rafseazz.RidgesideVillage",
+    "name": "Ridgeside Village",
+    "titleZh": "山脊村庄",
+    "summaryZh": "增加山顶村庄、居民、任务和故事线。",
+    "aliases": [
+      "山脊村庄",
+      "Ridgeside Village"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/7286",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "剧情扩展",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 8897,
+    "uniqueId": "shekurika.WaterFish",
+    "name": "Visible Fish",
+    "titleZh": "可见的鱼",
+    "summaryZh": "在水面显示鱼影，反映附近可钓鱼类。",
+    "aliases": [
+      "可见的鱼",
+      "Visible Fish"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/8897",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "外观定制",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 12831,
+    "uniqueId": "PeacefulEnd.DynamicReflections",
+    "name": "Dynamic Reflections",
+    "titleZh": "动态倒影",
+    "summaryZh": "为水面等场景添加动态反射效果。",
+    "aliases": [
+      "动态倒影",
+      "Dynamic Reflections"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/12831",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "画面效果",
+    "distribution": "official-only",
+    "sourceVersion": "4.0.1",
+    "versionSource": "https://github.com/Floogen/DynamicReflections/releases/tag/v4.0.1"
+  },
+  {
+    "nexusId": 3214,
+    "uniqueId": "bcmpinc.WearMoreRings",
+    "name": "Wear More Rings",
+    "titleZh": "更多戒指栏",
+    "summaryZh": "增加可装备戒指的栏位。",
+    "aliases": [
+      "更多戒指栏",
+      "Wear More Rings"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3214",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "装备调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 7500,
+    "uniqueId": "Pathoschild.HorseFluteAnywhere",
+    "name": "Horse Flute Anywhere",
+    "titleZh": "随处召马",
+    "summaryZh": "扩展马笛可召唤坐骑的地点。",
+    "aliases": [
+      "随处召马",
+      "Horse Flute Anywhere"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/7500",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "移动便利",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 7911,
+    "uniqueId": "Goldenrevolver.HorseOverhaul",
+    "name": "Horse Overhaul",
+    "titleZh": "马匹改良",
+    "summaryZh": "调整骑马碰撞和马匹使用体验。",
+    "aliases": [
+      "马匹改良",
+      "Horse Overhaul"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/7911",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "移动便利",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 2736,
+    "uniqueId": "bcmpinc.MovementSpeed",
+    "name": "Movement Speed",
+    "titleZh": "移动速度",
+    "summaryZh": "调整角色和坐骑的移动速度。",
+    "aliases": [
+      "移动速度",
+      "Movement Speed"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/2736",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "移动便利",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 169,
+    "uniqueId": "cantorsdust.TimeSpeed",
+    "name": "TimeSpeed",
+    "titleZh": "时间调节",
+    "summaryZh": "按地点和场景调整游戏时间流速。",
+    "aliases": [
+      "时间调节",
+      "TimeSpeed"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/169",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "时间管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 509,
+    "uniqueId": "spacechase0.ExperienceBars",
+    "name": "Experience Bars",
+    "titleZh": "经验条",
+    "summaryZh": "在界面查看技能经验增长进度。",
+    "aliases": [
+      "经验条",
+      "Experience Bars"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/509",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 569,
+    "uniqueId": "alphablackwolf.skillPrestige",
+    "name": "Skill Prestige",
+    "titleZh": "技能声望",
+    "summaryZh": "为满级技能提供重置与声望成长机制。",
+    "aliases": [
+      "技能声望",
+      "Skill Prestige"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/569",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 2697,
+    "uniqueId": "DewMods.StardewValleyMods.SkipFishingMinigame",
+    "name": "Skip Fishing Minigame",
+    "titleZh": "跳过钓鱼小游戏",
+    "summaryZh": "在满足设置条件时跳过钓鱼操作环节。",
+    "aliases": [
+      "跳过钓鱼小游戏",
+      "Skip Fishing Minigame"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/2697",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 8970,
+    "uniqueId": "barteke22.FIshingInfoOverlays",
+    "name": "Fishing Info Overlays",
+    "titleZh": "钓鱼信息叠层",
+    "summaryZh": "显示水域鱼类和钓鱼相关信息。",
+    "aliases": [
+      "钓鱼信息叠层",
+      "Fishing Info Overlays"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/8970",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 5815,
+    "uniqueId": "ChibiKyu.FishingAssistant2",
+    "name": "Fishing Assistant 2",
+    "titleZh": "钓鱼助手",
+    "summaryZh": "辅助操作钓鱼小游戏，可调节自动化程度。",
+    "aliases": [
+      "钓鱼助手",
+      "Fishing Assistant 2"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/5815",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 28103,
+    "uniqueId": "moonslime.LuckSkill",
+    "name": "Spacecore Luck Skill",
+    "titleZh": "幸运技能",
+    "summaryZh": "增加可通过活动成长的幸运技能。",
+    "aliases": [
+      "幸运技能",
+      "Luck Skill"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/28103",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 2731,
+    "uniqueId": "bcmpinc.HarvestWithScythe",
+    "name": "Yet Another Harvest With Scythe Mod",
+    "titleZh": "镰刀收割",
+    "summaryZh": "允许使用镰刀收获更多成熟作物。",
+    "aliases": [
+      "镰刀收割",
+      "Harvest With Scythe"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/2731",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only",
+    "sourceVersion": "7.5",
+    "versionSource": "https://www.nexusmods.com/stardewvalley/mods/2731"
+  },
+  {
+    "nexusId": 43623,
+    "uniqueId": "TOJ.SeedBag",
+    "name": "Farmer's Satchel",
+    "titleZh": "种子袋",
+    "summaryZh": "用种子袋简化连续播种。",
+    "aliases": [
+      "种子袋",
+      "Seed Bag"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/43623",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1538,
+    "uniqueId": "DIGUS.ANIMALHUSBANDRYMOD",
+    "name": "Animal Husbandry Mod",
+    "titleZh": "动物畜牧扩展",
+    "summaryZh": "加入动物繁育和相关畜牧玩法。",
+    "aliases": [
+      "动物畜牧扩展",
+      "Animal Husbandry Mod"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1538",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "动物玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 14073,
+    "uniqueId": "drbirbdev.BinningSkill",
+    "name": "Binning Skill",
+    "titleZh": "翻垃圾技能",
+    "summaryZh": "让翻找垃圾获得经验并解锁技能奖励。",
+    "aliases": [
+      "翻垃圾技能",
+      "Binning Skill"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/14073",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 14142,
+    "uniqueId": "drbirbdev.SocializingSkill",
+    "name": "Socializing Skill",
+    "titleZh": "社交技能",
+    "summaryZh": "通过与村民互动提升新增社交技能。",
+    "aliases": [
+      "社交技能",
+      "Socializing Skill"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/14142",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 24355,
+    "uniqueId": "DaLion.Professions",
+    "name": "Walk Of Life - Rebirth",
+    "titleZh": "职业重做",
+    "summaryZh": "重新设计技能职业及其效果。",
+    "aliases": [
+      "职业重做",
+      "Walk of Life - Rebirth"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/24355",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 923,
+    "uniqueId": "SpaceBaby.PartOfTheCommunity",
+    "name": "Part of the Community",
+    "titleZh": "社区好感调整",
+    "summaryZh": "通过参与日常社区活动影响村民关系。",
+    "aliases": [
+      "社区好感调整",
+      "Part of the Community"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/923",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "社交玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 8505,
+    "uniqueId": "shekurika.EventLookup",
+    "name": "Event Lookup",
+    "titleZh": "事件查询",
+    "summaryZh": "查看已触发和可触发的村民事件条件。",
+    "aliases": [
+      "事件查询",
+      "Event Lookup"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/8505",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "剧情工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 3642,
+    "uniqueId": "misscoriel.eventrepeater",
+    "name": "Event Repeater",
+    "titleZh": "事件重播",
+    "summaryZh": "重新观看已经看过的剧情事件。",
+    "aliases": [
+      "事件重播",
+      "Event Repeater"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3642",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "剧情工具",
+    "distribution": "official-only",
+    "sourceVersion": "6.6.0",
+    "versionSource": "https://www.nexusmods.com/stardewvalley/mods/3642"
+  },
+  {
+    "nexusId": 10735,
+    "uniqueId": "TheMightyAmondee.EventLimiter",
+    "name": "Event Limiter",
+    "titleZh": "事件限制",
+    "summaryZh": "限制单日剧情事件数量，避免连续触发。",
+    "aliases": [
+      "事件限制",
+      "Event Limiter"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/10735",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "剧情工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 10021,
+    "uniqueId": "aedenthorn.FreeLove",
+    "name": "Free Love",
+    "titleZh": "自由恋爱",
+    "summaryZh": "扩展恋爱与婚姻关系的可配置规则。",
+    "aliases": [
+      "自由恋爱",
+      "Free Love"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/10021",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "社交玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 28207,
+    "uniqueId": null,
+    "name": "1oxnes and Talkohlooey's Artstyle Portrait - The Farmer's Children",
+    "titleZh": "农场孩子肖像",
+    "summaryZh": "为 The Farmer's Children 提供特定画风的孩子肖像，需另装对应玩法模组。",
+    "aliases": [
+      "农场孩子肖像",
+      "孩子立绘",
+      "The Farmer’s Children portrait",
+      "1oxnes",
+      "Talkohlooey"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/28207",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "角色美化",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1691,
+    "uniqueId": "Pathoschild.DataLayers",
+    "name": "Data Layers",
+    "titleZh": "数据图层",
+    "summaryZh": "用可视化图层检查地图和农场数据。",
+    "aliases": [
+      "数据图层",
+      "Data Layers"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1691",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 5142,
+    "uniqueId": "cel10e.Cherry.FarmRearranger",
+    "name": "Farm Rearranger",
+    "titleZh": "农场布局调整",
+    "summaryZh": "通过界面调整农场建筑和摆设的位置。",
+    "aliases": [
+      "农场布局调整",
+      "Farm Rearranger"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/5142",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 6304,
+    "uniqueId": "Esca.DestroyableBushes",
+    "name": "Destroyable Bushes",
+    "titleZh": "可清除灌木",
+    "summaryZh": "允许清除挡路的部分灌木。",
+    "aliases": [
+      "可清除灌木",
+      "Destroyable Bushes"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/6304",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only",
+    "sourceVersion": "1.5.2",
+    "versionSource": "https://www.nexusmods.com/stardewvalley/mods/6304"
+  },
+  {
+    "nexusId": 12135,
+    "uniqueId": "SinZ.Profiler",
+    "name": "Profiler",
+    "titleZh": "性能分析器",
+    "summaryZh": "记录模组运行耗时，帮助定位卡顿来源。",
+    "aliases": [
+      "性能分析器",
+      "Profiler"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/12135",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "开发工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1019,
+    "uniqueId": "AaronTaggart.AutoAnimalDoors",
+    "name": "Auto Animal Doors",
+    "titleZh": "自动动物门",
+    "summaryZh": "按时间自动开关畜棚和鸡舍的门。",
+    "aliases": [
+      "自动动物门",
+      "Auto Animal Doors"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1019",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 21339,
+    "uniqueId": "Tibbles.AutoFishing2",
+    "name": "Auto Fishing",
+    "titleZh": "自动钓鱼",
+    "summaryZh": "提供自动抛竿和收鱼的操作选项。",
+    "aliases": [
+      "自动钓鱼",
+      "Auto Fishing"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/21339",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 32032,
+    "uniqueId": "leclair.bettergamemenu",
+    "name": "Better Game Menu",
+    "titleZh": "游戏菜单增强",
+    "summaryZh": "扩展菜单界面和信息展示。",
+    "aliases": [
+      "游戏菜单增强",
+      "Better Game Menu"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/32032",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 10487,
+    "uniqueId": "MindMeltMax.BetterShipping",
+    "name": "Better Shipping Bin",
+    "titleZh": "出货箱改良",
+    "summaryZh": "扩展出货箱的查看与使用体验。",
+    "aliases": [
+      "出货箱改良",
+      "Better Shipping Bin"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/10487",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "物品管理",
+    "distribution": "official-only",
+    "sourceVersion": "1.4.8",
+    "versionSource": "https://www.nexusmods.com/stardewvalley/mods/10487"
+  },
+  {
+    "nexusId": 17252,
+    "uniqueId": "Achtuur.BetterPlanting",
+    "name": "Better Planting",
+    "titleZh": "种植改良",
+    "summaryZh": "提供更便捷的播种操作。",
+    "aliases": [
+      "种植改良",
+      "Better Planting"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/17252",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 6361,
+    "uniqueId": "alja.CCCB",
+    "name": "Challenging Community Center Bundles",
+    "titleZh": "社区中心挑战收集包",
+    "summaryZh": "调整社区中心收集包的要求。",
+    "aliases": [
+      "社区中心挑战收集包",
+      "Challenging Community Center Bundles"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/6361",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "玩法调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 242,
+    "uniqueId": "SPDChestLabel",
+    "name": "Chest Label System",
+    "titleZh": "箱子标签",
+    "summaryZh": "为箱子添加可见标签，便于分类。",
+    "aliases": [
+      "箱子标签",
+      "Chest Label System"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/242",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "物品管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 21090,
+    "uniqueId": "aurpine.ClearGlasses",
+    "name": "Clear Glasses",
+    "titleZh": "透明眼镜效果",
+    "summaryZh": "提供调整视野和画面遮挡的选项。",
+    "aliases": [
+      "透明眼镜效果",
+      "Clear Glasses"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/21090",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "画面效果",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 20619,
+    "uniqueId": "furyx639.CustomBush",
+    "name": "Custom Bush",
+    "titleZh": "自定义灌木",
+    "summaryZh": "支持内容包定义新的灌木类型。",
+    "aliases": [
+      "自定义灌木",
+      "Custom Bush"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/20619",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 10889,
+    "uniqueId": "aedenthorn.CustomSpousePatioRedux",
+    "name": "Custom Spouse Patio Redux",
+    "titleZh": "配偶露台扩展",
+    "summaryZh": "让不同配偶使用各自的户外活动区。",
+    "aliases": [
+      "配偶露台扩展",
+      "Custom Spouse Patio Redux"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/10889",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "社交玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 679,
+    "uniqueId": "Pathoschild.DebugMode",
+    "name": "Debug Mode",
+    "titleZh": "调试模式",
+    "summaryZh": "提供调试游戏状态的工具。",
+    "aliases": [
+      "调试模式",
+      "Debug Mode"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/679",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "开发工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1536,
+    "uniqueId": "DIGUS.MailFrameworkMod",
+    "name": "Mail Framework",
+    "titleZh": "邮件框架",
+    "summaryZh": "让其他模组按条件发送信件和附件。",
+    "aliases": [
+      "邮件框架",
+      "Mail Framework"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1536",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "前置框架",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 23946,
+    "uniqueId": "Aflojack45.BetterWateringCanAndHoe",
+    "name": "Better Watering Can and Hoe",
+    "titleZh": "工具蓄力改良",
+    "summaryZh": "调整浇水壶和锄头的操作方式。",
+    "aliases": [
+      "工具蓄力改良",
+      "Better Watering Can and Hoe"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/23946",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "工具调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 22199,
+    "uniqueId": "moonslime.ArchaeologySkill",
+    "name": "Archaeology Skill for 1.6",
+    "titleZh": "考古技能",
+    "summaryZh": "增加考古相关技能及挖掘奖励。",
+    "aliases": [
+      "考古技能",
+      "Archaeology Skill for 1.6"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/22199",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 6830,
+    "uniqueId": "blueberry.LoveOfCooking",
+    "name": "The Love of Cooking",
+    "titleZh": "烹饪乐趣",
+    "summaryZh": "扩展烹饪界面和料理成长机制。",
+    "aliases": [
+      "烹饪乐趣",
+      "The Love of Cooking"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/6830",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "生活玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 33190,
+    "uniqueId": "ExoKayne.DailyLuckHUD",
+    "name": "Daily Luck HUD",
+    "titleZh": "每日运气显示",
+    "summaryZh": "在界面查看当天的运气信息。",
+    "aliases": [
+      "每日运气显示",
+      "Daily Luck HUD"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/33190",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1131,
+    "uniqueId": "icepuente.HorseWhistle",
+    "name": "Horse Whistle",
+    "titleZh": "召马口哨",
+    "summaryZh": "通过口哨召唤坐骑。",
+    "aliases": [
+      "召马口哨",
+      "Horse Whistle"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1131",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "移动便利",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 25620,
+    "uniqueId": "CF.MultipleHorses",
+    "name": "Multiple Horses",
+    "titleZh": "多匹马",
+    "summaryZh": "允许在农场养多匹坐骑。",
+    "aliases": [
+      "多匹马",
+      "Multiple Horses"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/25620",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "动物玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 23287,
+    "uniqueId": "tem696969696969.WheresMyHorse",
+    "name": "Where's My Horse",
+    "titleZh": "我的马在哪",
+    "summaryZh": "帮助寻找当前坐骑。",
+    "aliases": [
+      "我的马在哪",
+      "Where's My Horse"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/23287",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "移动便利",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 31647,
+    "uniqueId": "Reprodudix.PersonalTrees",
+    "name": "Personal Trees",
+    "titleZh": "私人树木",
+    "summaryZh": "让玩家种植的树归本人所有，其他玩家砍伐前可查看归属。",
+    "aliases": [
+      "私人树木",
+      "Personal Trees"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/31647",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 1400,
+    "uniqueId": "Symen.WarpAnimals",
+    "name": "Warp Animals",
+    "titleZh": "动物传送",
+    "summaryZh": "辅助把动物移到指定位置。",
+    "aliases": [
+      "动物传送",
+      "Warp Animals"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/1400",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "动物玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 174,
+    "uniqueId": "cantorsdust.AllProfessions",
+    "name": "All Professions",
+    "titleZh": "全部职业",
+    "summaryZh": "调整技能达到等级时可选择的职业。",
+    "aliases": [
+      "全部职业",
+      "All Professions"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/174",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 16820,
+    "uniqueId": "Achtuur.StardewTravelSkill",
+    "name": "Travelling Skill",
+    "titleZh": "旅行技能",
+    "summaryZh": "通过移动和旅行积累技能经验。",
+    "aliases": [
+      "旅行技能",
+      "Travelling Skill"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/16820",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "成长调整",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 42909,
+    "uniqueId": "MeGustanLasOtakusHondurenas.RotateBuildings",
+    "name": "Rotate Buildings",
+    "titleZh": "建筑旋转",
+    "summaryZh": "为建筑提供更多摆放方向。",
+    "aliases": [
+      "建筑旋转",
+      "Rotate Buildings"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/42909",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "建筑外观",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 18135,
+    "uniqueId": "OjOg.BundleDisplay",
+    "name": "Bundle Display",
+    "titleZh": "收集包展示",
+    "summaryZh": "帮助查看社区中心收集包的需求。",
+    "aliases": [
+      "收集包展示",
+      "Bundle Display"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/18135",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 11089,
+    "uniqueId": "Shockah.XPDisplay",
+    "name": "XP Display",
+    "titleZh": "经验显示",
+    "summaryZh": "在界面显示技能经验信息。",
+    "aliases": [
+      "经验显示",
+      "XP Display"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/11089",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 44823,
+    "uniqueId": "aedenthorn.PaintedFences",
+    "name": "Painted Fences",
+    "titleZh": "彩绘栅栏",
+    "summaryZh": "为栅栏提供可选的彩绘外观。",
+    "aliases": [
+      "彩绘栅栏",
+      "Painted Fences"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/44823",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "建筑外观",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 10287,
+    "uniqueId": "BetterFriendship",
+    "name": "Better Friendship",
+    "titleZh": "好感度改良",
+    "summaryZh": "在村民头顶提示可交谈状态，并按背包物品推荐礼物。",
+    "aliases": [
+      "好感度改良",
+      "Better Friendship"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/10287",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "社交玩法",
+    "distribution": "official-only",
+    "sourceVersion": "1.1.3",
+    "versionSource": "https://www.nexusmods.com/stardewvalley/mods/10287"
+  },
+  {
+    "nexusId": 3109,
+    "uniqueId": "Rakiin.AutomaticGates",
+    "name": "Automatic Gates",
+    "titleZh": "自动栅栏门",
+    "summaryZh": "让栅栏门随角色靠近和离开自动开关。",
+    "aliases": [
+      "自动栅栏门",
+      "Automatic Gates"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3109",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 3883,
+    "uniqueId": "lolmaj.AutoToolSelect",
+    "name": "Auto Tool Select",
+    "titleZh": "自动选择工具",
+    "summaryZh": "根据操作目标辅助切换工具。",
+    "aliases": [
+      "自动选择工具",
+      "Auto Tool Select"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3883",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "操作便利",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 21705,
+    "uniqueId": "Frostiverse.AutoGrabTruffles",
+    "name": "Auto Grab Truffles",
+    "titleZh": "自动拾取松露",
+    "summaryZh": "减少松露拾取的重复操作。",
+    "aliases": [
+      "自动拾取松露",
+      "Auto Grab Truffles"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/21705",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 15336,
+    "uniqueId": "funnymoney.itemqualityindicator",
+    "name": "Item Quality Indicator",
+    "titleZh": "物品品质提示",
+    "summaryZh": "在物品图标上显示品质标识，方便区分同类物品。",
+    "aliases": [
+      "物品品质提示",
+      "Item Quality Indicator"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/15336",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 31738,
+    "uniqueId": "stebaker92.Stardew.BirthdayNotifications",
+    "name": "NPC Birthday Notifications And Gift Suggestions",
+    "titleZh": "生日提醒",
+    "summaryZh": "提醒村民生日，并显示送礼建议。",
+    "aliases": [
+      "生日提醒",
+      "Birthday Alerts",
+      "礼物推荐",
+      "NPC Birthday Notifications And Gift Suggestions"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/31738",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "社交玩法",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 3200,
+    "uniqueId": "tylerthrailkill.cropswateredindicator",
+    "name": "Crops Watered Indicator",
+    "titleZh": "作物浇水提示",
+    "summaryZh": "标出尚未浇水的作物，便于检查田地。",
+    "aliases": [
+      "作物浇水提示",
+      "Crops Watered Indicator"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/3200",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 39226,
+    "uniqueId": "TFZC.BetterSprinklersMod",
+    "name": "Better Sprinklers Mod",
+    "titleZh": "洒水器改良",
+    "summaryZh": "调整洒水器覆盖范围的配置。",
+    "aliases": [
+      "洒水器改良",
+      "Better Sprinklers Mod"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/39226",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 15239,
+    "uniqueId": "aedenthorn.ImmersiveSprinklers",
+    "name": "Immersive Sprinklers",
+    "titleZh": "沉浸式洒水器",
+    "summaryZh": "让洒水器实际喷洒水流，调整浇灌表现。",
+    "aliases": [
+      "沉浸式洒水器",
+      "Immersive Sprinklers"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/15239",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 26052,
+    "uniqueId": "mushymato.MoreVisibleCaskRarity",
+    "name": "More Visible Cask Quality",
+    "titleZh": "木桶品质提示",
+    "summaryZh": "让陈酿木桶的品质状态更容易辨认。",
+    "aliases": [
+      "木桶品质提示",
+      "More Visible Cask Quality"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/26052",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "物品管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 21005,
+    "uniqueId": "StephHoel.ConfigureMachineSpeed",
+    "name": "Configure Machine Speed",
+    "titleZh": "机器速度配置",
+    "summaryZh": "调整加工机器处理物品所需的时间。",
+    "aliases": [
+      "机器速度配置",
+      "Configure Machine Speed"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/21005",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 11177,
+    "uniqueId": "Shockah.MachineStatus",
+    "name": "Machine Status",
+    "titleZh": "机器状态",
+    "summaryZh": "查看加工机器的工作状态。",
+    "aliases": [
+      "机器状态",
+      "Machine Status"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/11177",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "界面工具",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 39330,
+    "uniqueId": "BelLucifer.BubbleNotifier",
+    "name": "Fishing Bubble Notifier",
+    "titleZh": "鱼群气泡提醒",
+    "summaryZh": "在水域出现钓鱼气泡时发出提示。",
+    "aliases": [
+      "鱼群气泡提醒",
+      "Fishing Bubble Notifier"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/39330",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 30939,
+    "uniqueId": "Linkoid.FishingStatistics",
+    "name": "Fishing Statistics",
+    "titleZh": "钓鱼统计",
+    "summaryZh": "记录钓鱼活动的统计信息。",
+    "aliases": [
+      "钓鱼统计",
+      "Fishing Statistics"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/30939",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 24751,
+    "uniqueId": "BarleyZP.FishingTackleTooltip",
+    "name": "Fishing Tackle Tooltips",
+    "titleZh": "钓具提示",
+    "summaryZh": "查看钓具的效果说明。",
+    "aliases": [
+      "钓具提示",
+      "Fishing Tackle Tooltips"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/24751",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "钓鱼辅助",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 17773,
+    "uniqueId": "aedenthorn.CropWateringBubbles",
+    "name": "Crop Watering Bubbles",
+    "titleZh": "浇水气泡",
+    "summaryZh": "用气泡提示作物的浇水状态。",
+    "aliases": [
+      "浇水气泡",
+      "Crop Watering Bubbles"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/17773",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "农场管理",
+    "distribution": "official-only"
+  },
+  {
+    "nexusId": 34774,
+    "uniqueId": "AvalonMFX.FriendshipBars",
+    "name": "Friendship Bars",
+    "titleZh": "好感度进度条",
+    "summaryZh": "在界面直观查看村民好感度进展。",
+    "aliases": [
+      "好感度进度条",
+      "Friendship Bars"
+    ],
+    "source": "https://www.nexusmods.com/stardewvalley/mods/34774",
+    "version": null,
+    "license": null,
+    "permissionSource": null,
+    "category": "社交玩法",
+    "distribution": "official-only"
+  }
+]

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Desktop Condition="'$(Desktop)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">Windows</Desktop>
+    <Desktop Condition="'$(Desktop)' == ''">Mac</Desktop>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Version>0.1.0</Version>
+    <AssemblyName>StardewUnified</AssemblyName>
+    <RootNamespace>Unified.Desktop</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Desktop)' == 'Windows'">
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Desktop)' == 'Windows'">
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <Compile Remove="MacShell.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Desktop)' != 'Windows'">
+    <Compile Remove="WinShell.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Unified.Launcher.Windows/StardropImport.cs" Link="StardropImport.cs" />
+  </ItemGroup>
+  <Import Project="../Unified.Launcher.Shared/Shared.projitems" />
+  <Target Name="ExcludeUnusedWpf" BeforeTargets="ResolveAssemblyReferences" Condition="'$(Desktop)' == 'Windows'">
+    <ItemGroup><Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" /></ItemGroup>
+  </Target>
+</Project>
