@@ -1,4 +1,4 @@
-// The panel is a LAN-only control plane for the licensed, local Linux host.
+// The panel is a LAN-only control plane for the licensed, local Windows or Linux host.
 package main
 
 import (
@@ -14,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -108,7 +109,10 @@ func (c *Config) validate() error {
 	return nil
 }
 func (c Config) checkFiles() error {
-	files := []string{c.Dotnet, c.edge(), c.host(), filepath.Join(c.Engine, "host", "liblwjgl_lz4.so"), c.TLSCert, c.TLSKey}
+	files := []string{c.Dotnet, c.edge(), c.host(), c.TLSCert, c.TLSKey}
+	if runtime.GOOS != "windows" {
+		files = append(files, filepath.Join(c.Engine, "host", "liblwjgl_lz4.so"))
+	}
 	for _, d := range []string{"Stardew Valley", "StardewValley.GameData", "MonoGame.Framework", "xTile", "Lidgren.Network", "System.Data.HashFunction.Interfaces", "System.Data.HashFunction.Core", "System.Data.HashFunction.xxHash"} {
 		files = append(files, filepath.Join(c.Game, d+".dll"))
 	}
@@ -128,7 +132,12 @@ func (c Config) checkFiles() error {
 	}
 	return nil
 }
-func (c Config) edge() string { return filepath.Join(c.Engine, "vanilla-edge") }
+func (c Config) edge() string {
+	if runtime.GOOS == "windows" {
+		return filepath.Join(c.Engine, "vanilla-edge.exe")
+	}
+	return filepath.Join(c.Engine, "vanilla-edge")
+}
 func (c Config) host() string { return filepath.Join(c.Engine, "host", "Unified.VanillaHost.dll") }
 func (c Config) root() string { return filepath.Join(c.Data, "farms") }
 func (c Config) route(port int) (Route, bool) {
@@ -141,6 +150,13 @@ func (c Config) route(port int) (Route, bool) {
 }
 func (c Config) address() string { return c.local.Addr().String() }
 func (c Config) childEnv(home string) []string {
+	if runtime.GOOS == "windows" {
+		system := os.Getenv("SystemRoot")
+		return []string{"SystemRoot=" + system, "WINDIR=" + system, "PATH=" + filepath.Dir(c.Dotnet) + ";" + filepath.Join(system, "System32"),
+			"DOTNET_ROOT=" + filepath.Dir(c.Dotnet), "DOTNET_CLI_TELEMETRY_OPTOUT=1", "DOTNET_GCConserveMemory=5",
+			"USERPROFILE=" + home, "HOME=" + home, "APPDATA=" + home, "LOCALAPPDATA=" + home, "TEMP=" + home, "TMP=" + home,
+			"SDL_AUDIODRIVER=dummy", "ALSOFT_DRIVERS=null"}
+	}
 	return []string{"PATH=" + filepath.Dir(c.Dotnet) + ":/usr/bin:/bin", "DOTNET_ROOT=" + filepath.Dir(c.Dotnet), "HOME=" + home,
 		"LANG=C.UTF-8", "TZ=Asia/Shanghai", "SDL_VIDEODRIVER=offscreen", "SDL_AUDIODRIVER=dummy", "ALSOFT_DRIVERS=null",
 		"EGL_PLATFORM=surfaceless", "LIBGL_ALWAYS_SOFTWARE=1", "LP_NUM_THREADS=1", "DOTNET_GCConserveMemory=5",

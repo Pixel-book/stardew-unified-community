@@ -131,6 +131,18 @@ func safeAction(path string) string {
 }
 
 func (p *Panel) read(w http.ResponseWriter, r *http.Request, u User) {
+	if r.URL.Path == "/api/client-packs" {
+		if u.Role != "owner" {
+			fail(w, 403, noAccess.Error())
+			return
+		}
+		respond(w, 200, p.listPacks())
+		return
+	}
+	if strings.HasPrefix(r.URL.Path, packAPI) {
+		p.servePack(w, r, u)
+		return
+	}
 	if u.Role == "player" && r.URL.Path != "/api/status" {
 		fail(w, 403, noAccess.Error())
 		return

@@ -62,7 +62,7 @@ function chip(f){
   return `<span class="chip ${style}"><i class="dot"></i>${esc(name)}</span>`;
 }
 function shownAddress(f,outside=false){
-  return outside?state.data.publicIP+':'+f.public:state.data.address+':'+f.port;
+  return outside?state.data.publicIP+':'+f.public:f.launcher?location.host:state.data.address+':'+f.port;
 }
 const address = value => `<div class="address-field"><b class="mono">${esc(value)}</b>${button('复制','copy','copy','small',value)}</div>`;
 const profiles = f => sourceNames(f).length?`<div class="profile-list">${sourceNames(f).map((s,i)=>
@@ -121,7 +121,10 @@ function seatGuide(f){
   return `<div class="berths">${parts.map(([ic,t,kind])=>`<span class="berth ${kind}">${icon(ic)}${t}</span>`).join('')}</div>
     <p class="sub">${hint}</p>`;
 }
+const localFeed=f=>f.pack?.url?.startsWith(location.origin+'/api/client-packs/');
+const localHelp=f=>f.launcher?'在 Stardew Unified 的「联机大厅 → 私人托管」输入面板地址，核对证书并登录。':'和主机连同一个网络，在原版合作菜单中按 IP 加入。';
 function inviteText(f,remote){
+  if(remote&&localFeed(f))throw new Error('本机包仅供局域网下载。外地朋友需要可访问的 HTTPS 模组目录。');
   if(f.launcher&&!remote)return ['使用 Stardew Unified → 联机大厅 → 私人托管。','服务器 '+location.host,'登录后选择 '+f.label,'首次连接请另行核对管理员提供的证书指纹。'].join('\n');
   if(f.pack && remote)return JSON.stringify({host:shownAddress(f,true),url:f.pack.url,pin:f.pack.pin,requiredHash:f.pack.requiredHash});
   const cap=seats(f);
@@ -132,14 +135,14 @@ function inviteText(f,remote){
     remote?'第一次连接请先告诉我，等我确认你的公网地址后再连一次。':'',role,'退出前记得睡到第二天。'].filter(Boolean).join('\n');
 }
 function invitation(f,remote){
-  if(remote&&!routeUp(f))remote=false;
+  if(remote&&(!routeUp(f)||localFeed(f)))remote=false;
   const text=inviteText(f,remote);
   dialog('邀请朋友',`<p class="sub">选好朋友所在的网络，复制下方邀请发给对方。</p>
     <div class="segmented" role="group" aria-label="朋友在哪里">
       <button data-action="invite" data-value="lan" aria-pressed="${!remote}">${icon('home')}同一网络</button>
-      <button data-action="invite" data-value="wan" aria-pressed="${remote}" ${routeUp(f)?'':'disabled'}>${icon('globe')}外地朋友</button>
+      <button data-action="invite" data-value="wan" aria-pressed="${remote}" ${routeUp(f)&&!localFeed(f)?'':'disabled'}>${icon('globe')}外地朋友</button>
     </div>
-    ${!routeUp(f)?note(f.public?'公网入口还未注册成功。确认线路后再邀请外地朋友。':'当前只能在局域网加入。邀请外地朋友前需先开通国内线路。','','globe'):''}
+    ${localFeed(f)?note('此整合包由本机面板提供，只能在家庭网络登录下载。请勿将面板直接转发到公网。','','shield'):!routeUp(f)?note(f.public?'公网入口还未注册成功。确认线路后再邀请外地朋友。':'当前只能在局域网加入。邀请外地朋友前需先开通国内线路。','','globe'):''}
     <label>准备发给朋友的内容<textarea id="invite-message" readonly rows="7">${esc(text)}</textarea></label>
     ${actions(button('复制邀请','copy-invite','copy','primary'),plain('联机设置','goto','right','friends'))}`);
 }
@@ -184,7 +187,7 @@ function overview(f){
     <div class="spread"><b>在家里玩</b>${badge(f.running?'局域网':'入口未开',f.running?'blue':'')}</div>${address(shownAddress(f))}
     ${f.public?`<div class="spread"><b>外地朋友</b>${badge(routeUp(f)?'国内线路已注册':'未连接',routeUp(f)?'online':'')}</div>${address(shownAddress(f,true))}
       <p class="fine">首次连接需要确认公网来源。${f.domain?'子域名见联机设置。':''}</p>`:
-      '<p class="sub">和主机连同一个网络，在原版合作菜单中按 IP 加入。</p>'}
+      '<p class="sub">'+localHelp(f)+'</p>'}
     ${actions(plain('加入教程','guide','book'),plain('联机设置','goto','right','friends'))}</div>`);
   const players=box('角色与小屋','cabin',`<div class="stack tight">${profiles(f)}${seatGuide(f)}
     ${owner()&&cap.free===0&&cap.planned===cap.cabins&&cap.planned<cap.cap?plain('给新玩家加一间小屋','seat','add'):''}</div>`,badge(cap.free+' 间可选',cap.free?'online':''));
@@ -227,8 +230,8 @@ function saves(f){
 }
 function friends(f){
   const cap=seats(f);
-  const header=heading('联机与好友','原版 1.6.15 · 合作模式 → 加入 → 通过 IP 地址加入',button('加入教程','guide','book','small'));
-  const local=box('同一家庭网络','home',`<div class="stack tight">${address(shownAddress(f))}<p class="sub">同一局域网直接使用这个地址。请只在信任的家庭网络开服。</p></div>`,badge(f.running?'入口已开':'已停服',f.running?'online':''));
+  const header=heading('联机与好友',f.launcher?'Stardew Unified · 联机大厅 → 私人托管':'原版 1.6.15 · 合作模式 → 加入 → 通过 IP 地址加入',button('加入教程','guide','book','small'));
+  const local=box('同一家庭网络','home',`<div class="stack tight">${address(shownAddress(f))}<p class="sub">${localHelp(f)}</p></div>`,badge(f.running?'入口已开':'已停服',f.running?'online':''));
   const wan=box('国内公网','globe',`<div class="stack tight">
     ${f.public?address(shownAddress(f,true))+(f.domain?address(f.domain+':'+f.public):'')+
       '<p class="sub">使用现有国内 FRP。若设备开启了代理或域名解析异常，优先用数字 IP 并选择直连。</p>':
@@ -258,15 +261,33 @@ function clientPack(f){
     (owner()?(f.running?note('停服后可以更换整合包或调整加入方式。','','gear'):actions(plain('设置加入方式和模组包','client-pack','gear'))):'')+
     '</div>',badge(pack?'自动同步':f.launcher?'账号加入':'原版加入'));
 }
-function packDialog(f){
+async function packDialog(f){
+  const packs=await api('/api/client-packs');
+  if(state.id!==f.id)return;
   const p=f.pack||{};
+  const local=packs.find(x=>x.feed.url===p.url&&x.feed.pin===p.pin&&x.feed.requiredHash===p.requiredHash);
+  const options=[['vanilla','原版直连'],['account','启动器登录'],...packs.map(x=>['local-'+x.name,'本机 · '+x.name+' · '+x.count+' 个模组']),['pack','自定义 HTTPS 整合包']];
+
   dialog('启动器和签名模组',dialogForm('client-pack',
-    select('局域网加入方式','mode',[['vanilla','原版直连'],['account','启动器登录'],['pack','启动器登录并同步模组']],f.pack?'pack':f.launcher?'account':'vanilla')+
+    select('局域网加入方式','mode',options,local?'local-'+local.name:f.pack?'pack':f.launcher?'account':'vanilla')+
+    note('把发布工具生成的签名包放在面板数据目录的 client-packs 子目录里。选择本机包后无需另外搭建下载网站。','','box')+
+    '<div class="stack" data-feed-fields>'+
     field('HTTPS 模组目录','url',p.url||'','placeholder="https://mods.example.org/spring/" maxlength="1800"')+
     field('签名公钥指纹','pin',p.pin||'','maxlength="64"')+
     field('manifest.json 的 SHA-256','hash',p.requiredHash||'','maxlength="64"')+
-    note('先用发布工具签好包。只把公开地址和两项摘要填在这里，不要粘贴私钥。外网直连的原版协议无法证明客户端实际运行了哪些模组。','warning','shield'),
+    '</div>'+note('请核对公钥指纹，不要粘贴私钥。外网直连的原版协议无法证明玩家运行了哪些模组。','warning','shield'),
     '保存配置'));
+  const form=document.querySelector('form[data-form="client-pack"]');
+  const refresh=()=>{
+    const mode=form.elements.mode.value, selected=packs.find(x=>'local-'+x.name===mode)?.feed;
+    form.querySelector('[data-feed-fields]').hidden=!selected&&mode!=='pack';
+    for(const [key,value] of [['url','url'],['pin','pin'],['hash','requiredHash']]){
+      form.elements[key].readOnly=!!selected;
+      form.elements[key].value=(selected||p)[value]||'';
+    }
+  };
+  form.elements.mode.addEventListener('change',refresh);
+  refresh();
 }
 function mods(f){
   const known=new Set(state.data.addons.map(m=>m.id));
@@ -304,6 +325,7 @@ function settings(f){
   </div></div>`;
 }
 function guideSteps(){
+  if(farm()?.launcher)return '<ol class="steps"><li>打开 Stardew Unified，进入「联机大厅 → 私人托管」。</li><li>填写面板地址和端口，向管理员核对证书指纹。</li><li>用自己的玩家账号登录，选择农场。如有签名包，核对发布者指纹并等待下载。</li><li>进入后选择自己的角色，过夜存档后再离开。</li></ol>';
   return `<ol class="steps"><li>启动原版游戏 1.6.15，进入合作模式。</li><li>在加入页面选择通过 IP 地址加入，粘贴地址和端口。</li><li>选择自己的角色。新朋友选择空小屋创建角色。</li><li>离开前一起上床，等到第二天再退出。</li></ol>`;
 }
 function showLogin(){
@@ -594,7 +616,7 @@ async function handle(action,value){
       const on=action==='addon' && m.sha256!==f.mods?.[value];
       return commit(farmAPI('addon'),{id:value,hash:m?.sha256||'',on},on?'扩展已启用':'扩展已停用');
     }
-    case 'client-pack':packDialog(f);break;
+    case 'client-pack':await packDialog(f);break;
     case 'settings':settingsDialog(f);break;
     case 'archive':dialog('归档这座农场',dialogForm('archive',
       note('全部进度会保存在主机。归档后释放端口，可在“查看归档”中取回。')+
@@ -633,7 +655,7 @@ async function submitForm(form){
       return commit(farmAPI('route'),{on,port:on?Number(d.port||0):0,domain},on?'已保存公网设置，线路注册后即可使用':'已切换到局域网');
     }
     case 'friend':return commit(farmAPI('friend'),{ip:d.ip.trim(),name:d.name.trim()},'好友地址已批准，请重新加入');
-    case 'client-pack':return commit(farmAPI('client-pack'),{launcher:d.mode!=='vanilla',pack:d.mode==='pack'?{url:d.url.trim(),pin:d.pin.trim(),requiredHash:d.hash.trim(),contentId:f.pack?.contentId||''}:null},'客户端设置已保存');
+    case 'client-pack':return commit(farmAPI('client-pack'),{launcher:d.mode!=='vanilla',pack:(d.mode==='pack'||d.mode.startsWith('local-'))?{url:d.url.trim(),pin:d.pin.trim(),requiredHash:d.hash.trim(),contentId:f.pack?.contentId||''}:null},'客户端设置已保存');
     case 'settings':return commit(farmAPI('settings'),{label:d.label.trim(),idle:Number(d.idle??f.idle),extra:Number(d.extra??f.extra),mode:d.mode??f.mode},'服务器设置已保存');
     case 'archive':return commit(farmAPI('archive'),d,'农场已归档');
     case 'edit-user':case 'new-user':return commit('/api/accounts',{...d,action:form.dataset.form==='new-user'?'create':d.password?'reset':'role'},'账号设置已保存');

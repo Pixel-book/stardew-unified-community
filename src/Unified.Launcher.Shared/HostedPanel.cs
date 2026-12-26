@@ -52,6 +52,29 @@ internal sealed partial class FarmLibrary
         return new Uri("https://"+host+(host.Contains(':')?"":":8462")+"/api/");
     }
 
+    // Reuse a pinned login only for the selected local feed. Never send the panel cookie to an external mirror.
+    internal sealed class PanelPackTransport(HttpClient session, Uri feed) : HttpMessageHandler
+    {
+        internal static bool Accepts(Uri api,Uri feed)
+        {
+            var root=new Uri(api,"client-packs/");
+            if(!root.IsBaseOf(feed) || feed.UserInfo!="" || feed.Query!="" || feed.Fragment!="" ||
+                feed.Scheme!="https" || feed.AbsolutePath.Length<=root.AbsolutePath.Length+1 || !feed.AbsolutePath.EndsWith('/')) return false;
+            string name=feed.AbsolutePath[root.AbsolutePath.Length..^1];
+            return name.Length is >0 and <=48 && char.IsAsciiLetterOrDigit(name[0]) &&
+                name.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_');
+        }
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage message,CancellationToken stop)
+        {
+            var uri=message.RequestUri;
+            if (message.Method!=HttpMethod.Get || uri==null || !Accepts(session.BaseAddress!,feed) ||
+                !feed.IsBaseOf(uri) || uri.UserInfo!="" || uri.Query!="" || uri.Fragment!="" ||
+                uri.Segments.Length!=feed.Segments.Length+1)
+                throw new InvalidDataException("无效的面板资源路径。");
+            return session.GetAsync(uri,HttpCompletionOption.ResponseHeadersRead,stop);
+        }
+    }
+
     private static HttpClient PanelClient(Uri uri,string? expected,Action<string>? inspect=null)
     {
         var handler=new SocketsHttpHandler {UseProxy=false,AllowAutoRedirect=false,UseCookies=true,

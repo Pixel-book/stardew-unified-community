@@ -7,6 +7,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"net/http"
@@ -20,7 +21,7 @@ import (
 )
 
 func openPanel(c Config) (*Panel, error) {
-	for _, name := range []string{"farms", "incoming", "retired"} {
+	for _, name := range []string{"farms", "incoming", "retired", "client-packs"} {
 		if err := os.MkdirAll(filepath.Join(c.Data, name), 0700); err != nil {
 			return nil, err
 		}
@@ -96,10 +97,28 @@ func (p *Panel) run(ctx context.Context) error {
 	return err
 }
 func command() error {
-	path := flag.String("config", "/etc/stardew-unified/config.json", "本机配置文件")
+	path := flag.String("config", defaultConfig(), "本机配置文件")
+	initPanel := flag.Bool("init", false, "在全新数据目录创建面板，从标准输入读取 owner 密码")
+	game := flag.String("game", "", "首次安装时的游戏目录")
+	listen := flag.String("listen", "127.0.0.2:8462", "面板局域网 IPv4 和端口")
+	lan := flag.String("lan", "127.0.0.0/8", "允许管理的本地网段")
+	first := flag.Int("first-port", 24642, "游戏起始 UDP 端口")
 	setup := flag.Bool("setup", false, "从标准输入读取初始密码，只创建一次 owner 账号")
 	check := flag.Bool("check", false, "检查配置、依赖和账号，然后退出")
 	flag.Parse()
+	if *initPanel {
+		if *setup || *check || *game == "" {
+			return errors.New("首次安装请用 -init -game 游戏目录")
+		}
+		line, err := bufio.NewReader(io.LimitReader(os.Stdin, 260)).ReadString('\n')
+		if err != nil && line == "" {
+			return errors.New("需要通过标准输入提供初始密码")
+		}
+		return initialize(*path, *game, *listen, *lan, *first, strings.TrimRight(line, "\r\n"))
+	}
+	if *game != "" || *listen != "127.0.0.2:8462" || *lan != "127.0.0.0/8" || *first != 24642 {
+		return errors.New("已有面板从本机 config.json 读取地址与路径")
+	}
 	c, err := loadConfig(*path)
 	if err != nil {
 		return err
@@ -113,6 +132,9 @@ func command() error {
 		return setupOwner(filepath.Join(c.Data, "accounts.json"), strings.TrimRight(line, "\r\n"))
 	}
 	if err = c.checkFiles(); err != nil {
+		return err
+	}
+	if err = showCertificate(c); err != nil {
 		return err
 	}
 	p, err := openPanel(c)

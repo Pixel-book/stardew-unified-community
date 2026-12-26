@@ -52,6 +52,21 @@ public sealed class CommunityDesktopTests : IDisposable
         Assert.True(settings.AutoCheck && settings.AutoDownload);
     }
 
+    [Theory]
+    [InlineData("https://farm.local:8462/api/client-packs/River_2/",true)]
+    [InlineData("https://farm.local:8462/api/client-packs/",false)]
+    [InlineData("https://farm.local:8462/api/client-packs/../session/",false)]
+    [InlineData("https://farm.local:8462/api/client-packs/One/Two/",false)]
+    [InlineData("https://farm.local:8462/api/client-packs/%2f/",false)]
+    [InlineData("https://farm.local:8462/api/client-packs/Pack/?token=test",false)]
+    [InlineData("https://other.example:8462/api/client-packs/River_2/",false)]
+    [InlineData("https://farm.local/api/client-packs/River_2/",false)]
+    [InlineData("http://farm.local:8462/api/client-packs/River_2/",false)]
+    public void PanelCredentialsAreRestrictedToOneLocalPack(string address,bool allowed)
+    {
+        Assert.Equal(allowed,FarmLibrary.PanelPackTransport.Accepts(new Uri("https://farm.local:8462/api/"),new Uri(address)));
+    }
+
     private void Mod(string name,object manifest)
     {
         var dir=Directory.CreateDirectory(Path.Combine(Source,name)).FullName;

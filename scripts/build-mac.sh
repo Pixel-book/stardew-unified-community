@@ -8,6 +8,9 @@ case "$arch" in
   x86_64) runtime=x64 ;;
   *) echo 'Unsupported CPU' >&2; exit 2 ;;
 esac
+if [[ -n "${RUNNER_ARCH:-}" ]]; then
+    [[ "$RUNNER_ARCH:$arch" == ARM64:arm64 || "$RUNNER_ARCH:$arch" == X64:x86_64 ]] || exit 3
+fi
 mode="$1"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT

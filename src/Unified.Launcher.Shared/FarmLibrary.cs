@@ -442,7 +442,9 @@ internal sealed partial class FarmLibrary
         if (stage != null)
         {
             var uri = new Uri(choice.Url);
-            using var client = new ModSyncClient(direct: room != null && choice.Url == room.Url);
+            using var client = hostSession!=null && PanelPackTransport.Accepts(hostSession.Http.BaseAddress!,uri)
+                ? new ModSyncClient(new PanelPackTransport(hostSession.Http,uri))
+                : new ModSyncClient(direct: room != null && choice.Url == room.Url);
             var sync = await client.SyncAsync(uri, stage.Folder,
                 platform, choice.Pin, new ModSyncOptions { AllowHttpLoopback = uri.IsLoopback,
                     ExpectedManifestSha256 = choice.RequiredHash.Length==0 ? null : choice.RequiredHash,

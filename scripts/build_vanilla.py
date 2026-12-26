@@ -64,7 +64,7 @@ def archive(files, target, windows):
         with tarfile.open(target, 'x:gz', format=tarfile.GNU_FORMAT) as output:
             for name, src in files.items():
                 info = tarfile.TarInfo(name)
-                info.mode = 0o755 if name in ('vanilla-edge', 'vanilla-panel', 'start.sh', 'panel.py') else 0o644
+                info.mode = 0o755 if name in ('vanilla-edge', 'vanilla-panel', 'start.sh', 'panel.sh') else 0o644
                 info.size = src.stat().st_size
                 with src.open('rb') as stream:
                     output.addfile(info, stream)
@@ -108,12 +108,13 @@ def main():
             checksums.append(archive(files, out / ('vanilla-relay-' + suffix), windows))
             if not args.relay_only:
                 files.update(host)
+                panel = Path(work) / ('vanilla-panel.exe' if windows else 'vanilla-panel')
+                run('go', 'build', '-buildvcs=false', '-trimpath', '-ldflags=-s -w', '-o', panel.resolve(), '.',
+                    cwd=ROOT / 'src/vanilla-panel', env=env)
+                files[panel.name] = panel
+                launcher = 'Start-Panel.ps1' if windows else 'panel.sh'
+                files[launcher] = DEPLOY / launcher
                 if not windows:
-                    panel = Path(work) / 'vanilla-panel'
-                    run('go', 'build', '-buildvcs=false', '-trimpath', '-ldflags=-s -w', '-o', panel.resolve(), '.',
-                        cwd=ROOT / 'src/vanilla-panel', env=env)
-                    files['vanilla-panel'] = panel
-                    files['panel.py'] = DEPLOY / 'panel.py'
                     files['host/liblwjgl_lz4.so'] = build_bridge(args.linux_bridge, Path(work))
                     for name in ('Dockerfile', '.dockerignore', 'compose.yaml'):
                         files[name] = DEPLOY / name
