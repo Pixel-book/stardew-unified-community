@@ -28,8 +28,10 @@
 !.gitignore
 !.gitattributes
 !/.github/workflows/verify.yml
+!/.github/workflows/downloads.yml
 !/global.json
 !/version.json
+!/docs/launcher.png
 !/catalog/mods.zh.json
 !/src/Unified.LaunchBridge/manifest.json
 !/src/Unified.Launcher.Shared/vendor/FusionPixel.woff2
