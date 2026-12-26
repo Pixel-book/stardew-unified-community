@@ -31,7 +31,7 @@ if [[ -n "${bridge:-}" ]]; then
     done
     cmp "$res/Bridge/Unified.LaunchBridge/manifest.json" src/Unified.LaunchBridge/manifest.json
 fi
-dotnet publish src/Unified.Desktop -c Release -p:Desktop=Mac --self-contained true -r "osx-$runtime" -o "$bin"
+dotnet publish src/Unified.Desktop -c Release -p:Desktop=Mac -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=false --self-contained true -r "osx-$runtime" -o "$bin"
 xcrun clang -fobjc-arc -fblocks -arch "$arch" -mmacosx-version-min=12.0 -dynamiclib -O2 \
     -install_name @rpath/libUnifiedView.dylib -framework Cocoa -framework WebKit -framework UniformTypeIdentifiers \
     src/Unified.Desktop/Mac/Orchard.m -o "$bin/libUnifiedView.dylib"
@@ -55,6 +55,7 @@ cp src/Unified.Launcher.Shared/vendor/*.LICENSE.txt "$res/"
 python3 scripts/app_icon.py "$work/orchard.iconset"
 iconutil -c icns "$work/orchard.iconset" -o "$res/orchard.icns"
 plutil -lint "$app/Contents/Info.plist"
+if [[ -f "$bin/createdump" ]]; then codesign -s - -f --timestamp=none "$bin/createdump"; fi
 for file in "$bin"/*.dylib; do codesign -s - -f --timestamp=none "$file"; done
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --deep --verbose "$app"
