@@ -11,6 +11,9 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
     <ProjectReference Include="../../src/Unified.Mods/Unified.Mods.csproj" />
     <Compile Include="../../src/Unified.Launcher.Windows/StardropImport.cs" Link="StardropImport.cs" />
+    <Compile Include="../../src/Unified.Desktop/Installation.cs" Link="Desktop/Installation.cs" />
+    <Compile Include="../../src/Unified.Desktop/DesktopGraphics.cs" Link="Desktop/DesktopGraphics.cs" />
+    <Compile Include="../../src/Unified.Publisher/Pack.cs" Link="Publisher/Pack.cs" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <Import Project="../../src/Unified.Launcher.Shared/Shared.projitems" />

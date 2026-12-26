@@ -64,7 +64,7 @@ def archive(files, target, windows):
         with tarfile.open(target, 'x:gz', format=tarfile.GNU_FORMAT) as output:
             for name, src in files.items():
                 info = tarfile.TarInfo(name)
-                info.mode = 0o755 if name in ('vanilla-edge', 'start.sh') else 0o644
+                info.mode = 0o755 if name in ('vanilla-edge', 'vanilla-panel', 'start.sh', 'panel.py') else 0o644
                 info.size = src.stat().st_size
                 with src.open('rb') as stream:
                     output.addfile(info, stream)
@@ -86,7 +86,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     host = {} if args.relay_only else build_host(args.game, args.no_restore)
     go = Path(run('go', 'env', 'GOROOT', cwd=EDGE, capture_output=True, text=True).stdout.strip())
-    common = {'README.zh-CN.md': ROOT / 'README.md', 'LICENSE.Go.txt': go / 'LICENSE'}
+    common = {'README.zh-CN.md': ROOT / 'README.md', 'LICENSE': ROOT / 'LICENSE', 'THIRD_PARTY.md': ROOT / 'THIRD_PARTY.md', 'LICENSE.Go.txt': go / 'LICENSE'}
     for name in ('frpc.toml.example', 'frps.toml.example'):
         common[name] = DEPLOY / name
     targets = ('linux-x64', 'win-x64') if args.target == 'both' else (args.target,)
@@ -105,11 +105,15 @@ def main():
             else:
                 for name in ('start.sh', 'stardew-vanilla.service', 'stardew-vanilla.socket', 'stardew-vanilla.conf.example'):
                     files[name] = DEPLOY / name
-            if not windows or args.relay_only:
-                checksums.append(archive(files, out / ('vanilla-relay-' + suffix), windows))
+            checksums.append(archive(files, out / ('vanilla-relay-' + suffix), windows))
             if not args.relay_only:
                 files.update(host)
                 if not windows:
+                    panel = Path(work) / 'vanilla-panel'
+                    run('go', 'build', '-buildvcs=false', '-trimpath', '-ldflags=-s -w', '-o', panel.resolve(), '.',
+                        cwd=ROOT / 'src/vanilla-panel', env=env)
+                    files['vanilla-panel'] = panel
+                    files['panel.py'] = DEPLOY / 'panel.py'
                     files['host/liblwjgl_lz4.so'] = build_bridge(args.linux_bridge, Path(work))
                     for name in ('Dockerfile', '.dockerignore', 'compose.yaml'):
                         files[name] = DEPLOY / name

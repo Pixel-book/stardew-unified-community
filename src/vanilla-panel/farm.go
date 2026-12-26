@@ -214,6 +214,10 @@ func (f *Farm) summary(owner bool) Summary {
 	} else {
 		s.Friends = nil
 		s.Source = ""
+		s.Public = 0
+		s.Domain = ""
+		s.Backend = 0
+		s.GateReady = false
 	}
 	return s
 }

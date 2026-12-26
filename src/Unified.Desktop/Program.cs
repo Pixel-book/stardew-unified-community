@@ -59,8 +59,8 @@ internal sealed class DesktopHost(Installation profile, IShell shell)
     {
         var command=new ProcessStartInfo(OperatingSystem.IsMacOS()?"/usr/bin/open":
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"explorer.exe")) {UseShellExecute=false};
-        if(select)command.ArgumentList.Add(OperatingSystem.IsMacOS()?"-R":"/select,");
-        command.ArgumentList.Add(Path.GetFullPath(path));
+        if(select && OperatingSystem.IsMacOS())command.ArgumentList.Add("-R");
+        command.ArgumentList.Add((select && OperatingSystem.IsWindows()?"/select,":"")+Path.GetFullPath(path));
         using var viewer=Process.Start(command)??throw new IOException("不能显示文件。");
     }
     private void Return(string? message)=>shell.Eval("window.suReturn("+JsonSerializer.Serialize(message??"")+")");

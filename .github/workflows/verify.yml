@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: '8.0.x'
+      - name: Verify MonoGame DesktopGL readback in all three display modes
+        run: dotnet run --project tests/Unified.Graphics.Probe -c Release
       - name: Check the native WKWebView and renderer controls
         if: github.event_name != 'workflow_dispatch'
         run: bash scripts/build-mac.sh --check
@@ -97,6 +99,7 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: '8.0.x'
+      - run: dotnet build src/Unified.Publisher -c Release
       - run: dotnet test tests/Unified.Mods.Tests -c Release
       - run: dotnet test tests/Unified.Launcher.Tests -c Release
       - run: dotnet publish src/Unified.Desktop -r win-x64 --self-contained true -c Release -o artifacts/desktop

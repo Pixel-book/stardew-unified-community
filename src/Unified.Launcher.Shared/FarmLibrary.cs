@@ -193,7 +193,9 @@ internal sealed partial class FarmLibrary
         return v.ToString(3);
     }
 
-    private Bundle Inspect(string dir)
+    private Bundle Inspect(string dir) => Inspect(dir, smapiVersion);
+
+    private static Bundle Inspect(string dir, string smapiVersion)
     {
         NoLink(dir);
         string path = Path.Combine(dir, "manifest.json");

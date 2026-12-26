@@ -147,9 +147,12 @@ func (p *Panel) read(w http.ResponseWriter, r *http.Request, u User) {
 			list = append(list, item)
 		}
 		catalog, err := addons.Catalog(p.cfg.Addons)
-		data := map[string]any{"user": u, "farms": list, "address": p.cfg.address(), "publicIP": p.cfg.PublicIP, "routes": p.cfg.Routes,
-			"onlinePorts": p.cfg.liveRoutes(), "addons": catalog, "addonWarning": err != nil, "layouts": layouts}
+		data := map[string]any{"user": u, "farms": list, "address": p.cfg.address(),
+			"addons": catalog, "addonWarning": err != nil, "layouts": layouts}
 		if u.Role == "owner" {
+			data["publicIP"] = p.cfg.PublicIP
+			data["routes"] = p.cfg.Routes
+			data["onlinePorts"] = p.cfg.liveRoutes()
 			data["users"] = p.auth.list()
 			data["domains"] = p.cfg.Domains
 			data["archived"] = p.archived()
