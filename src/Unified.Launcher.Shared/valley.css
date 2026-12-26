@@ -196,5 +196,7 @@
 .host-form code{font-size:14px;line-height:1.4;word-break:break-all;user-select:text}
 .host-form .row{margin:0}.host-form small{line-height:1.4}
 .host-form .between{gap:8px;flex-wrap:wrap}
+.launcher-tune small{display:block;font-size:.8em;margin-top:4px;color:#82451d;line-height:1.2}
+.launcher-tune select{flex-shrink:0}
 .still *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.scene *{animation:none!important;transition:none!important}}

@@ -21,9 +21,9 @@ internal static class NexusCatalog
     private static HttpRequestMessage Request(HttpMethod method, Uri address)
     {
         var request = new HttpRequestMessage(method,address);
-        request.Headers.UserAgent.ParseAdd($"StardewUnified/0.1.0 ({System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}; {Environment.OSVersion.Platform})");
+        request.Headers.UserAgent.ParseAdd($"StardewUnified/0.1.1 ({System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}; {Environment.OSVersion.Platform})");
         request.Headers.Add("Application-Name","StardewUnified");
-        request.Headers.Add("Application-Version","0.1.0");
+        request.Headers.Add("Application-Version","0.1.1");
         return request;
     }
 

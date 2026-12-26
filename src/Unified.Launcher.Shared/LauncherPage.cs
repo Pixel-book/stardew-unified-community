@@ -40,7 +40,10 @@ public static class LauncherPage
             .Append("</style></head><body><div id=\"app\"></div><script>window.farmData=")
             .Append(model).Append(";window.suClientVersion=").Append(JsonSerializer.Serialize(clientVersion)).Append(";window.fontLicense=")
             .Append(JsonSerializer.Serialize(Encoding.UTF8.GetString(Asset("FusionPixel.LICENSE.txt")))).Append(";</script>");
-        foreach (var file in new[]{"vue.runtime.global.prod.js","labels.js","landscape.js","pixel-art.js","app.render.js","app.js"})
+        // Inert local data. Keep the offline CSP and never expose a file or network URL.
+        page.Append("<script type=\"application/octet-stream\" id=\"orchard-track\">")
+            .Append(Convert.ToBase64String(Asset("Orchard-Morning.mp3"))).Append("</script>");
+        foreach (var file in new[]{"orchard.js","vue.runtime.global.prod.js","labels.js","landscape.js","pixel-art.js","app.render.js","app.js"})
             page.Append("<script>").Append(Encoding.UTF8.GetString(Asset(file)).Replace("</script", "<\\/script", StringComparison.OrdinalIgnoreCase)).Append("</script>");
         return page.Append("</body></html>").ToString();
     }
@@ -73,6 +76,7 @@ public static class LauncherPage
                         "panel" => await library.PanelAsync(request.Query??"status",request.Panel??new(),request.Auth),
                         "client-update" => ClientUpdates.Active?.Command(request.Query??"status",request.Update)
                             ?? throw new InvalidDataException("未配置更新源。"),
+                        "launcher-music" => library.SetLauncherMusic(request.Query),
                         "language" or "theme" or "player" or "new-player" or "rename-player" or "forget"
                             => library.UpdatePlayer(request.Action,request.Query,request.Selection?.Target),
                         "journals" => library.Journals(),

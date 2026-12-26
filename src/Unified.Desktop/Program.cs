@@ -51,7 +51,7 @@ internal sealed class DesktopHost(Installation profile, IShell shell)
     private readonly SemaphoreSlim gate=new(1,1);
     private bool prepared;
     public void Updates() =>
-        ClientUpdates.Configure(profile.Target,profile.Runtime,profile.Saves,100,null,()=>NetworkInterface.GetAllNetworkInterfaces()
+        ClientUpdates.Configure(profile.Target,profile.Runtime,profile.Saves,101,null,()=>NetworkInterface.GetAllNetworkInterfaces()
                 .Any(n=>n.NetworkInterfaceType==NetworkInterfaceType.Wireless80211 && n.OperationalStatus==OperationalStatus.Up),
             package=>{ Reveal(package,true); return Task.CompletedTask; });
 

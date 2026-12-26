@@ -31,6 +31,10 @@ const spriteRows={
   "................",".........####...","..####..#yyww#..",".#wyyy###yyyo#..","##yyyy#oyyyyyy#.","#ooooyyy######o#","#whhh##ohwhwho#.",".#h#h#h#h#wh#h#.",".#hwhwh#hwwwh#..","..#hwh#o####o##.","...####o#bbBbbb#","..#rrwrr#bBbbBb#",".#rrrwrrr#bbbbB#",".#RrrrrrR#BBBB#.",".#########......","................"],
  box:[
   "................","....########....","..##hhyyyyhh##..",".#wy##hhhh##yw#.",".#wo#hhhhhh#oy#.",".#yo#oooooo#oy#.",".##############.",".#yyw######wyy#.",".#ooo#yyww#ooo#.",".#poo#y##y#oop#.",".#pPo#yyyy#oPp#.",".#pPoo####ooPp#.",".#o#oooooooO#o#.",".#yy########yy#.","..##........##..","................"],
+ sound:[
+  "................",".......##.......","......#w#...#...",".....#wy#....#..","..###wyh#.#...#.",".#wwyyyh#..#..#.",".#wyyyyh#..#..#.",".#yyyyyh#..#..#.",".#yhhhhO#..#..#.",".#hhhhho#..#..#.",".#ooohoO#.#...#.","..###ooO#....#..",".....#oO#...#...","......#O#.......",".......##.......","................"],
+ silent:[
+  "................",".......##.......","......#w#.......",".....#wb#.......","..###wbB#.......",".#wwbbbB#.#...#.",".#wbbbbB#.#r.r#.",".#bbbbbB#..#r#..",".#bbbbbB#..#r#..",".#bbbbbB#.#r.r#.",".#BBBBBB#.#...#.","..###BBB#.......",".....#BB#.......","......#B#.......",".......##.......","................"],
  gear:[
   "......####......",".....#wwwb#.....","..##.#bbBb#.##..",".#wb##bbBb##wb#.","#wbbbbbbbbbBbBb#","#bBbbb####bbBBb#",".##bb#....#bb##.",".#bbB#....#Bbb#.",".#bbB#....#Bbb#.",".##bb#....#bb##.","#wbBbb####bbbBb#","#bBBBBbbbbBBBbb#",".#bB##bBBb##bb#.","..##.#bbBb#.##..",".....#bbbb#.....","......####......"],
  play:[
@@ -141,7 +145,7 @@ window.suReply=(id,result)=>{
 };
 const app=Vue.createApp({
   components:{glyph,tileArt},render:window.launchRender,
-  data(){return {renderer:window.desktopRenderer||"native",phoneUI,model:window.farmData,kind:'menu',target:'',chosen:[],url:'',pin:'',requiredHash:'',
+  data(){return {savingMusic:false,musicState:'paused',renderer:window.desktopRenderer||"native",phoneUI,model:window.farmData,kind:'menu',target:'',chosen:[],url:'',pin:'',requiredHash:'',
     keysOverride:null,modifier:'',pickedKey:'F1',query:'',matches:null,total:0,onlineTerm:'',fileList:null,requestId:0,searching:false,trustCode:false,showUnverified:false,riskPending:null,
     panelHost:window.farmData.panel?.address||'',panelUser:window.farmData.panel?.name||'',panelPass:'',panelCheck:null,
     hosted:null,hostedId:null,panelBusy:false,hostCreate:false,hostName:'',hostLayout:'Standard',hostCabins:2,
@@ -164,6 +168,8 @@ const app=Vue.createApp({
   computed:{
     hostedFarm(){return this.hosted?.farms.find(f=>f.id===this.hostedId)},
     prefs(){return this.model.preferences||{player:'default',players:[{id:'default',name:'Player 1'}],theme:'spring',language:'zh'}},
+    musicLabel(){return this.prefs.musicMuted?'开启启动器音乐':'关闭启动器音乐'},
+    musicLevel(){return this.prefs.musicMuted?0:(this.prefs.musicVolume??35)},
     player(){return this.prefs.players.find(p=>p.id===this.prefs.player)||this.prefs.players[0]},
     boundFarmers(){return Object.entries(this.model.bindings||{}).filter(([,p])=>p)},
     themes(){return [['spring','春日山谷'],['sunset','麦田黄昏'],['night','萤火星夜'],['winter','雪落松林']]},
@@ -273,9 +279,11 @@ const app=Vue.createApp({
     window.UnifiedArt.title(this.$refs.wordmark);
     this.$sky=window.UnifiedLandscape.mount(this.$refs.landscape,this.prefs.theme);
     document.addEventListener('keydown',this.navigateMenu);
+    this.$music=window.createOrchardMusic(state=>this.musicState=state);
+    this.$music.update(this.musicLevel,this.launched);
     if(this.update)this.manageUpdate('auto');
   },
-  beforeUnmount(){clearTimeout(this.$updatePoll);this.$sky?.dispose();document.removeEventListener('keydown',this.navigateMenu)},
+  beforeUnmount(){this.$music?.dispose();clearTimeout(this.$updatePoll);this.$sky?.dispose();document.removeEventListener('keydown',this.navigateMenu)},
   watch:{
     page(value,old){
       if(!old)this.$opener=document.activeElement;
@@ -289,6 +297,8 @@ const app=Vue.createApp({
         }
       });
     },
+    launched(playing){this.$music?.update(this.musicLevel,playing)},
+    musicLevel(level){this.$music?.update(level,this.launched)},
     'prefs.theme'(theme){this.$sky?.setTheme(theme)},
     'prefs.language'(lang){document.documentElement.lang=lang}
   },
@@ -355,6 +365,20 @@ const app=Vue.createApp({
       if(!row)return text;
       const i=this.prefs.language==='ja'?1:0;
       return text.replace(key,()=>(compact&&row[i+2])||row[i]||key);
+    },
+    async music(value){
+      if(this.savingMusic)return;
+      this.savingMusic=true;
+      // Start or silence locally on the gesture, even if the preferences write is slow.
+      const level=value==='mute'?0:value==='unmute'?(this.prefs.musicVolume??35):Number(value);
+      this.$music?.update(level,this.launched);
+      try{
+        this.model.preferences=await call('launcher-music',null,{query:value});
+      }catch(e){
+        // A failed disk write should not break mute for this session.
+        this.model.preferences={...this.prefs,musicMuted:!level,musicVolume:level||this.prefs.musicVolume};
+        this.toast('未能保存启动器音乐设置');
+      }finally{this.savingMusic=false}
     },
     async preference(action,value,host){
       if(this.savingPreference)return;

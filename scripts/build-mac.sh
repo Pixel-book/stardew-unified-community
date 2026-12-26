@@ -66,7 +66,8 @@ codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --deep --verbose "$app"
 "$bin/StardewUnified" --check-ui
 if [[ "$mode" != "--check" ]]; then
-    dest="$PWD/artifacts/StardewUnified-0.1.0-macos-$runtime.zip"
+    version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
+    dest="$PWD/artifacts/StardewUnified-$version-macos-$runtime.zip"
     test ! -e "$dest"
     ditto -c -k --keepParent --norsrc --noextattr "$app" "$dest"
     ditto -xk "$dest" "$work/unzip"

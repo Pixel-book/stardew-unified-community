@@ -2,7 +2,7 @@
   <ItemGroup>
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../version.json" LogicalName="Launcher.version.json" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../catalog/mods.zh.json" WithCulture="false" LogicalName="Launcher.mods.zh.json" />
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)vendor/FusionPixel.woff2;$(MSBuildThisFileDirectory)vendor/FusionPixel.LICENSE.txt;$(MSBuildThisFileDirectory)pixel-art.js">
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)vendor/FusionPixel.woff2;$(MSBuildThisFileDirectory)vendor/FusionPixel.LICENSE.txt;$(MSBuildThisFileDirectory)pixel-art.js;$(MSBuildThisFileDirectory)orchard.js;$(MSBuildThisFileDirectory)Orchard-Morning.mp3">
       <LogicalName>Launcher.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
     <Compile Include="$(MSBuildThisFileDirectory)*.cs" Link="Launcher/%(Filename)%(Extension)" />

@@ -6,7 +6,8 @@ namespace Unified.Launcher.Shared;
 internal sealed partial class FarmLibrary
 {
     internal sealed record LocalPlayer(string Id,string Name);
-    internal sealed record Preferences(string Language,string Theme,string Player,LocalPlayer[] Players);
+    internal sealed record Preferences(string Language,string Theme,string Player,LocalPlayer[] Players,
+        int MusicVolume=35,bool MusicMuted=false);
     internal sealed record LastFarmer(string Id,string Name,string Farm,string World);
     private string PreferencesPath => Path.Combine(root,"preferences.json");
 
@@ -17,7 +18,24 @@ internal sealed partial class FarmLibrary
         if (settings.Players is not {Length: >0 and <=16} || !settings.Players.Any(p=>p.Id==settings.Player) ||
             settings.Players.Any(p=>p.Id!="default" && !Guid.TryParseExact(p.Id,"N",out _)))
             throw new InvalidDataException("本机玩家列表损坏。");
-        return settings;
+        return settings.MusicVolume is >=1 and <=100 && settings.MusicVolume%5==0 ? settings : settings with {MusicVolume=35};
+    }
+
+    // Per device, independent of the farmer, server pack and in-game music slider.
+    internal Preferences SetLauncherMusic(string? value)
+    {
+        var prefs=PlayerSettings();
+        var changed=value switch
+        {
+            "mute" => prefs with { MusicMuted=true },
+            "unmute" => prefs with { MusicMuted=false },
+            _ when int.TryParse(value,System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture,out int volume) && volume is >=1 and <=100 && volume%5==0
+                => prefs with { MusicVolume=volume, MusicMuted=false },
+            _ => throw new InvalidDataException("启动器音乐设置无效。")
+        };
+        Replace(PreferencesPath,changed);
+        return changed;
     }
 
     private string FarmerFile(string player,string target) =>

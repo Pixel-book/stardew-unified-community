@@ -46,6 +46,8 @@ static void onMain(void (^block)(void)) {
     WKWebViewConfiguration *config=[WKWebViewConfiguration new];
     config.websiteDataStore=WKWebsiteDataStore.nonPersistentDataStore;
     config.preferences.javaScriptCanOpenWindowsAutomatically=NO;
+    // The local launcher owns music playback. Navigations stay restricted to its inline document.
+    config.mediaTypesRequiringUserActionForPlayback=WKAudiovisualMediaTypeNone;
     [config.userContentController addScriptMessageHandler:self name:@"unified"];
     view=[[WKWebView alloc] initWithFrame:window.contentView.bounds configuration:config];
     view.navigationDelegate=self;
@@ -87,14 +89,27 @@ static void onMain(void (^block)(void)) {
         completionHandler:^(id ok,NSError *e) {
         if(e||![ok boolValue]){exit(43);}
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC),dispatch_get_main_queue(),^{
-            [view evaluateJavaScript:@"!!document.querySelector('option[value=retina]') && document.querySelector('.scene').scrollWidth<=innerWidth+2"
-                completionHandler:^(id live,NSError *err){
-                if(err||![live boolValue])exit(44);
-                puts("WKWebView: launcher, canvas, preferences and Retina control passed");
-                fflush(stdout);
-                exit(0);
-            }];
+            [self checkMusicAndDisplay];
         });
+    }];
+}
+- (void)checkMusicAndDisplay {
+    // Give the actual launcher decoder time to resolve. A port without an output
+    // device can suspend the context even after successful MP3 decoding.
+    [view evaluateJavaScript:@"(()=>{const m=document.querySelector('.music-button');"
+        "if(!m||!document.querySelector('option[value=retina]')||!document.querySelector('.launcher-tune select')"
+        "||document.querySelector('.scene').scrollWidth>innerWidth+2)return 'layout';"
+        "return m.dataset.playback})()" completionHandler:^(id state,NSError *err) {
+        if(err||![state isKindOfClass:NSString.class])exit(44);
+        if([state isEqualToString:@"loading"] || [state isEqualToString:@"paused"]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 250*NSEC_PER_MSEC),dispatch_get_main_queue(),^{
+                [self checkMusicAndDisplay];
+            });
+            return;
+        }
+        printf("WKWebView: launcher, canvas, preferences, Retina and music state=%s\n",[state UTF8String]);
+        fflush(stdout);
+        exit([state isEqualToString:@"playing"] || [state isEqualToString:@"waiting"] ? 0 : 45);
     }];
 }
 - (void)webViewWebContentProcessDidTerminate:(WKWebView *)v {

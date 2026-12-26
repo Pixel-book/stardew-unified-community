@@ -4,7 +4,7 @@
     <Desktop Condition="'$(Desktop)' == ''">Mac</Desktop>
     <TargetFramework>net8.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <AssemblyName>StardewUnified</AssemblyName>
     <RootNamespace>Unified.Desktop</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

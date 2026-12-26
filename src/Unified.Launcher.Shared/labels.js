@@ -1,4 +1,10 @@
 window.UnifiedLabels = {
+  "开启启动器音乐": ["Play launcher music","ランチャーの音楽をオン"],
+  "关闭启动器音乐": ["Mute launcher music","ランチャーの音楽をオフ"],
+  "启动器音乐": ["Launcher music","ランチャーの音楽"],
+  "果园晨光": ["Orchard Morning","果樹園の朝"],
+  "未能保存启动器音乐设置": ["Could not save the music setting","ランチャーの音楽設定を保存できませんでした"],
+  "暂时无法播放启动器音乐，游戏仍可正常启动。": ["Launcher music is unavailable. You can still play.","ランチャーの音楽を再生できません。ゲームは起動できます。"],
   "Mac 显示": [
     "Mac display",
     "Mac の画面設定"

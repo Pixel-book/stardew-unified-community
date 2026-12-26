@@ -260,12 +260,43 @@ public sealed class LauncherTests : IDisposable
     }
 
     [Fact]
+    public async Task LauncherMusicMigratesExistingSettingsAndRetainsVolumeAcrossPlayers()
+    {
+        Directory.CreateDirectory(Data);
+        string path=Path.Combine(Data,"preferences.json");
+        File.WriteAllText(path,"""{"language":"ja","theme":"night","player":"default","players":[{"id":"default","name":"Ivy"}]}""");
+        JsonElement Settings()=>JsonSerializer.SerializeToElement(Library().Snapshot(),LauncherPage.Json).GetProperty("preferences");
+        Assert.Equal(35,Settings().GetProperty("musicVolume").GetInt32());
+        Assert.False(Settings().GetProperty("musicMuted").GetBoolean());
+        string response=await LauncherPage.HandleAsync("windows",Mods,Saves,
+            """{"id":3,"action":"launcher-music","query":"20"}""");
+        Assert.StartsWith("""window.suReply(3,{"ok":true""",response);
+        Assert.Equal(20,Settings().GetProperty("musicVolume").GetInt32());
+        Library().SetLauncherMusic("mute");
+        Library().UpdatePlayer("new-player","Jun",null);
+        Assert.True(Settings().GetProperty("musicMuted").GetBoolean());
+        var prefs=Library().SetLauncherMusic("unmute");
+        Assert.False(prefs.MusicMuted);
+        Assert.Equal(20,prefs.MusicVolume);
+        Assert.Equal("Ivy",prefs.Players[0].Name);
+        Assert.Equal("night",prefs.Theme);
+        Assert.Equal("ja",prefs.Language);
+        byte[] saved=File.ReadAllBytes(path);
+        foreach(string value in new[]{"","0","-1","101","5.0","14","file:/track.mp3"})
+            Assert.Throws<InvalidDataException>(()=>Library().SetLauncherMusic(value));
+        Assert.Equal(saved,File.ReadAllBytes(path));
+    }
+
+    [Fact]
     public async Task OpenAndRememberDoNotPrepareOrLaunchGame()
     {
         string slot=Farm("Seed_1");
         Mod("Base");
         string page=LauncherPage.Render("windows",Mods,Saves);
         Assert.Contains("Seed_1",page);
+        Assert.Contains("id=\"orchard-track\"",page);
+        Assert.Contains("window.createOrchardMusic",page);
+        Assert.Contains("default-src 'none'",page);
         Assert.Contains("Content-Security-Policy",page);
         Assert.DoesNotContain("<script src=",page);
         string result=await LauncherPage.HandleAsync("windows",Mods,Saves,

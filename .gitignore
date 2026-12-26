@@ -34,6 +34,7 @@
 !/docs/launcher.png
 !/catalog/mods.zh.json
 !/src/Unified.LaunchBridge/manifest.json
+!/src/Unified.Launcher.Shared/Orchard-Morning.mp3
 !/src/Unified.Launcher.Shared/vendor/FusionPixel.woff2
 !/src/Unified.Launcher.Shared/vendor/*.LICENSE.txt
 !/src/Unified.Desktop/App.ico

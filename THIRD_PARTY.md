@@ -12,4 +12,6 @@ The MIT license in this repository applies to its original source and artwork. T
 | WebView2 SDK | [Microsoft WebView2](https://www.nuget.org/packages/Microsoft.Web.WebView2), Microsoft software license | Windows loader and managed controls, WebView2-LICENSE.txt |
 | LZ4 | [LZ4](https://github.com/lz4/lz4), BSD-2-Clause library | Linux builds link to the system library. No codec implementation is vendored. |
 
+**Orchard Morning** (果园晨光) is an original 48-second instrumental generated with OpenAI Sound for this launcher. Its loop was edited for this project. The embedded MP3 contains no audio from the game and is included under the project license.
+
 The launcher uses its own icons and scene. Catalog entries are references to their respective authors and upstream pages. They do not grant any redistribution permissions. The mod sync format is for packages that you have permission to share.
