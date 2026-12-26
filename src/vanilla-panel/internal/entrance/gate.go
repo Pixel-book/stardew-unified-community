@@ -39,7 +39,7 @@ type Gate struct {
 	allowed map[string]string
 	// Non-nil only on the LAN socket. A login can open one UDP peer; the
 	// permanent FRP allow-list is never reused to authenticate a LAN peer.
-	grants   map[netip.Addr]time.Time
+	grants   map[string]pendingJoin
 	requests []Request
 	active   map[netip.AddrPort]*peer
 	done     chan struct{}
@@ -73,27 +73,56 @@ func ListenLAN(ip netip.Addr, port int) (*Gate, error) {
 	if err != nil {
 		return nil, err
 	}
-	g := &Gate{sock: sock, to: &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: port}, grants: map[netip.Addr]time.Time{}, active: map[netip.AddrPort]*peer{}, done: make(chan struct{})}
+	g := &Gate{sock: sock, to: &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: port}, grants: map[string]pendingJoin{}, active: map[netip.AddrPort]*peer{}, done: make(chan struct{})}
 	go g.serve()
 	return g, nil
 }
 
-func (g *Gate) Grant(ip netip.Addr) bool {
+// IP alone is not a unique reservation key. Several household members may
+// launch simultaneously from one address, with different UDP source ports.
+// Keep at most one outstanding reservation per authenticated account per farm.
+type pendingJoin struct {
+	address netip.Addr
+	until   time.Time
+}
+
+func (g *Gate) Grant(ip netip.Addr, account string) bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	if g.grants == nil || !ip.Is4() || ip.IsUnspecified() {
+	if g.grants == nil || account == "" || !ip.Is4() || ip.IsUnspecified() {
 		return false
 	}
 	now := time.Now()
 	for k, v := range g.grants {
-		if !v.After(now) {
+		if !v.until.After(now) {
 			delete(g.grants, k)
 		}
 	}
-	if len(g.grants) >= 128 {
+	if _, known := g.grants[account]; !known && len(g.grants) >= 128 {
 		return false
 	}
-	g.grants[ip] = now.Add(3 * time.Minute)
+	g.grants[account] = pendingJoin{address: ip, until: now.Add(3 * time.Minute)}
+	return true
+}
+
+// Called under mu. The native discovery datagram carries no account ID.
+// Consume the oldest matching admission only for the first discovery from
+// a new source port. Retries by an active peer never debit a second slot.
+func (g *Gate) consume(ip netip.Addr, now time.Time) bool {
+	var selected string
+	var oldest time.Time
+	for key, grant := range g.grants {
+		if !grant.until.After(now) {
+			delete(g.grants, key)
+		} else if grant.address == ip && (selected == "" || grant.until.Before(oldest)) {
+			selected = key
+			oldest = grant.until
+		}
+	}
+	if selected == "" {
+		return false
+	}
+	delete(g.grants, selected)
 	return true
 }
 
@@ -196,12 +225,11 @@ func (g *Gate) send(src netip.AddrPort, b []byte, now time.Time) {
 	defer g.mu.Unlock()
 	p := g.active[src]
 	if g.grants != nil && p == nil {
-		if !bytes.Equal(b, discovery) || !g.grants[src.Addr()].After(now) || len(g.active) >= 32 {
+		if !bytes.Equal(b, discovery) || len(g.active) >= 32 || !g.consume(src.Addr(), now) {
 			return
 		}
 		p = &peer{ip: src.Addr().String()}
 		g.active[src] = p
-		delete(g.grants, src.Addr())
 	}
 	if p == nil {
 		if len(g.active) >= 512 {

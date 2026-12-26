@@ -306,7 +306,7 @@ func (p *Panel) write(w http.ResponseWriter, r *http.Request, u User) (any, erro
 		if !f.active() || f.proc.stopping || f.spec.Version != req.Version || f.spec.Harvest != req.Harvest {
 			return nil, errors.New("房间已关闭或存档、模组发生变化，请刷新")
 		}
-		if f.spec.Launcher && (f.lanGate == nil || !f.lanGate.Grant(ip.Addr().Unmap())) {
+		if f.spec.Launcher && (f.lanGate == nil || !f.lanGate.Grant(ip.Addr().Unmap(), u.Name)) {
 			return nil, errors.New("联机入口暂不可用")
 		}
 		return map[string]any{"port": f.spec.Port, "user": u.Name}, nil

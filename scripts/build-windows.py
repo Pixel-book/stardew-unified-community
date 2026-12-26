@@ -35,12 +35,13 @@ def build(game, out, test):
         app = work / "application"
         buildroot = work / "build"
         opts = ["-c", "Release", "-p:UnifiedBuildRoot=" + str(buildroot), "-p:UseSharedCompilation=false"]
-        run("dotnet", "build", BRIDGE, "-p:GamePath=" + str(game), *opts)
+        # Keep bridge inputs and deterministic virtual source paths identical on both platforms.
+        run("dotnet", "build", BRIDGE, "-p:GamePath=" + str(game), "-c", "Release", "-p:UseSharedCompilation=false")
         run("dotnet", "publish", DESKTOP, "-r", "win-x64", "--self-contained", "true", "-o", app, *opts)
         bridge = app / "Bridge/Unified.LaunchBridge"
         bridge.mkdir(parents=True)
         for name in ("Unified.LaunchBridge.dll", "manifest.json"):
-            shutil.copyfile(buildroot / "Unified.LaunchBridge/bin/Release/net6.0" / name, bridge / name)
+            shutil.copyfile(BRIDGE / "bin/Release/net6.0" / name, bridge / name)
         assets = json.loads((buildroot / "Unified.Desktop/obj/project.assets.json").read_text(encoding="utf-8-sig"))
         fx = next(f for f in assets["project"]["frameworks"].values() if f["targetAlias"].startswith("net8.0-windows"))
         versions = {p["name"].lower(): p["version"].strip("[]").split(",")[0] for p in fx["downloadDependencies"]}
