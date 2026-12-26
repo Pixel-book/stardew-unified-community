@@ -1,6 +1,6 @@
 # 把农场开给朋友
 
-[下载页面](https://github.com/Pixel-book/stardew-unified-community/releases/tag/v0.1.0) · [回到首页](../README.md) · [测试记录](testing.md)
+[下载页面](https://github.com/Pixel-book/stardew-unified-community/releases/tag/v0.1.1) · [回到首页](../README.md) · [测试记录](testing.md)
 
 ## 先选网络和主机
 

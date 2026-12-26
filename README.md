@@ -5,7 +5,7 @@
 **今天你浇水，明天朋友来收菜。**
 在自己管理的电脑上托管同一座农场，大家可以一起玩，也可以轮流上线。
 
-[下载首版](https://github.com/Pixel-book/stardew-unified-community/releases/tag/v0.1.0) · [服主手册](https://github.com/Pixel-book/stardew-unified-community/blob/main/docs/hosting.md) · [实测范围](https://github.com/Pixel-book/stardew-unified-community/blob/main/docs/testing.md) · [English](#english)
+[下载 0.1.1](https://github.com/Pixel-book/stardew-unified-community/releases/tag/v0.1.1) · [服主手册](https://github.com/Pixel-book/stardew-unified-community/blob/main/docs/hosting.md) · [实测范围](https://github.com/Pixel-book/stardew-unified-community/blob/main/docs/testing.md) · [English](#english)
 
 ![启动器的像素农场首页，包含新建农场、我的存档和联机大厅](docs/launcher.png)
 
@@ -17,13 +17,13 @@
 
 | 想做什么 | 下载哪个包 | 接下来做什么 |
 | --- | --- | --- |
-| 在 Mac 上加入 | [Apple 芯片](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/StardewUnified-0.1.0-macos-arm64.zip) · [Intel](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/StardewUnified-0.1.0-macos-x64.zip) | 看「关于本机」里的芯片或处理器 |
-| 在 PC 上加入 | [Windows x64](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/StardewUnified-0.1.0-windows-x64.zip) | 解压后运行 `StardewUnified.exe` |
-| 给朋友开服 | [Windows x64 Host](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/vanilla-host-win-x64.zip) · [Linux x64 Host](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/vanilla-host-linux-x64.tar.gz) | 主机带管理面板和游戏入口 |
-| 准备客户端模组包 | [Publisher](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/Unified.Publisher-0.1.0.zip) | 在自己的电脑上打包、签名 |
-| 单独转发游戏流量 | [Windows x64 Relay](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/vanilla-relay-win-x64.zip) · [Linux x64 Relay](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/vanilla-relay-linux-x64.tar.gz) | 已有主机才需要，转发端不存档 |
+| 在 Mac 上加入 | [Apple 芯片](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/StardewUnified-0.1.1-macos-arm64.zip) · [Intel](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/StardewUnified-0.1.1-macos-x64.zip) | 看「关于本机」里的芯片或处理器 |
+| 在 PC 上加入 | [Windows x64](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/StardewUnified-0.1.1-windows-x64.zip) | 解压后运行 `StardewUnified.exe` |
+| 给朋友开服 | [Windows x64 Host](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/vanilla-host-win-x64.zip) · [Linux x64 Host](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/vanilla-host-linux-x64.tar.gz) | 主机带管理面板和游戏入口 |
+| 准备客户端模组包 | [Publisher](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/Unified.Publisher-0.1.0.zip) | 在自己的电脑上打包、签名 |
+| 单独转发游戏流量 | [Windows x64 Relay](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/vanilla-relay-win-x64.zip) · [Linux x64 Relay](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/vanilla-relay-linux-x64.tar.gz) | 已有主机才需要，转发端不存档 |
 
-**开始前**　每位玩家准备自己的《星露谷物语》1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。主机也要有自己的游戏文件。下载包不含游戏、存档、第三方模组或预设的私人服务器。所有下载均可用 [SHA256SUMS](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.0/SHA256SUMS) 核对。
+**开始前**　每位玩家准备自己的《星露谷物语》1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。主机也要有自己的游戏文件。下载包不含游戏、存档、第三方模组或预设的私人服务器。所有下载均可用 [SHA256SUMS](https://github.com/Pixel-book/stardew-unified-community/releases/download/v0.1.1/SHA256SUMS) 核对。
 
 ## 🍃 玩家用三步进农场
 
@@ -53,6 +53,12 @@ bash ./panel.sh
 
 **请先备份老农场。** 只导入副本。同一份农场始终只允许一个主机写入。空服暂停无法代替过夜保存。游戏主机按需调用本地游戏引擎，面板负责账号、进程、端口、备份和客户端包。首版不提供服务端 SMAPI 插件运行环境。
 
+## 🎵 果园晨光
+
+打开启动器就能听到这首 48 秒的原创器乐曲。点首页右上角的喇叭即可静音，再点一次恢复之前的音量。也可以打开「启动设置 → 启动器音乐」选择音量，默认为 35%。
+
+音乐随客户端离线提供。进入游戏或最小化启动器窗口时停止，回到启动器时按本机设置恢复。游戏内音乐、农民绑定和服务器模组都不受影响。
+
 ## 🧰 更新和数据
 
 - 桌面端可自动检查并下载本项目的签名更新。在设置中选择「显示更新包」，退出程序后解压到新目录，保留旧版本以便退回。安装游戏、SMAPI 和更新启动器是三个独立操作。
@@ -76,7 +82,7 @@ dotnet test tests/Unified.Launcher.Tests -c Release
 
 ## English
 
-Host a farm on your own machine and take turns playing. Bring a licensed copy of Stardew Valley 1.6.15 and install SMAPI 4.5.2 separately for the desktop launcher. Choose the Windows x64, Apple Silicon or Intel Mac client above. Hosting requires the original engine on a Windows or Linux x64 computer with .NET 8. Keep the management panel private. Back up your saves before importing a copy. Mac builds are ad-hoc signed and have not been notarized. See the [test notes](https://github.com/Pixel-book/stardew-unified-community/blob/main/docs/testing.md) for coverage.
+Host a farm on your own machine and take turns playing. Mute the offline launcher track with the speaker at the top right, or set its volume in Settings. Bring a licensed copy of Stardew Valley 1.6.15 and install SMAPI 4.5.2 separately for the desktop launcher. Choose the Windows x64, Apple Silicon or Intel Mac client above. Hosting requires the original engine on a Windows or Linux x64 computer with .NET 8. Keep the management panel private. Back up your saves before importing a copy. Mac builds are ad-hoc signed and have not been notarized. See the [test notes](https://github.com/Pixel-book/stardew-unified-community/blob/main/docs/testing.md) for coverage.
 
 [MIT](LICENSE) · [第三方声明](THIRD_PARTY.md) · [反馈问题](https://github.com/Pixel-book/stardew-unified-community/issues)
 独立的社区项目，与游戏作者及 SMAPI 团队无隶属关系。反馈前请移除个人资料、连接地址与令牌。
