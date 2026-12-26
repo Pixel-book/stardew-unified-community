@@ -35,7 +35,9 @@ dotnet publish src/Unified.Desktop -c Release -p:Desktop=Mac -p:PublishSingleFil
 xcrun clang -fobjc-arc -fblocks -arch "$arch" -mmacosx-version-min=12.0 -dynamiclib -O2 \
     -install_name @rpath/libUnifiedView.dylib -framework Cocoa -framework WebKit -framework UniformTypeIdentifiers \
     src/Unified.Desktop/Mac/Orchard.m -o "$bin/libUnifiedView.dylib"
-for file in "$bin/StardewUnified" "$bin/libUnifiedView.dylib" "$bin/libcoreclr.dylib"; do
+test -s "$bin/libUnifiedView.dylib"
+# In .NET single-file builds CoreCLR may be part of the apphost itself.
+for file in "$bin/StardewUnified" "$bin"/*.dylib; do
     xcrun lipo "$file" -verify_arch "$arch"
 done
 cp src/Unified.Desktop/Mac/Info.plist "$app/Contents/Info.plist"
