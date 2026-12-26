@@ -36,7 +36,7 @@ xcrun clang -fobjc-arc -fblocks -arch "$arch" -mmacosx-version-min=12.0 -dynamic
     -install_name @rpath/libUnifiedView.dylib -framework Cocoa -framework WebKit -framework UniformTypeIdentifiers \
     src/Unified.Desktop/Mac/Orchard.m -o "$bin/libUnifiedView.dylib"
 for file in "$bin/StardewUnified" "$bin/libUnifiedView.dylib" "$bin/libcoreclr.dylib"; do
-    xcrun lipo -verify_arch "$arch" "$file"
+    xcrun lipo "$file" -verify_arch "$arch"
 done
 cp src/Unified.Desktop/Mac/Info.plist "$app/Contents/Info.plist"
 cp LICENSE THIRD_PARTY.md "$res/"
